@@ -63,7 +63,10 @@ export const ABOUT_ME = {
     {
       tag: "02",
       title: "creator",
-      points: ["33k on instagram, 1M+ monthly views"],
+      points: [
+        "36k on instagram, 2M+ monthly views",
+        "14k on tiktok",
+      ],
     },
     {
       tag: "03",
@@ -447,6 +450,11 @@ export const BRAND_KIT = {
 
   workedWith: [
     {
+      name: "HARMAY",
+      logoSrc: "/brands/harmay.png",
+      logoWide: true,
+    },
+    {
       name: "Qwen",
       logoSrc: "/brands/qwen.png",
     },
@@ -535,6 +543,14 @@ export const BRAND_KIT = {
   },
 
   videoPortfolio: [
+    {
+      tag: "HARMAY",
+      category: "Beauty & Retail",
+      logoSrc: "/brands/harmay.png",
+      logoWide: true,
+      href: "https://www.instagram.com/p/DgXUI3SSHSc/",
+      format: "Store feature",
+    },
     {
       tag: "QWEN",
       category: "AI & Tech",
