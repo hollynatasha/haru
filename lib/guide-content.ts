@@ -187,6 +187,9 @@ Tunjukkan perubahan file dan preview ulang bagian yang berubah.
 Laporkan bila timing yang diminta bertabrakan dengan durasi total.`,
         },
       ],
+    },
+    {
+      paragraphs: [],
       code: [
         `Checklist sebelum render:
 
@@ -382,6 +385,11 @@ Tulis VO bahasa Indonesia sekitar 20-30 detik: buka dengan premisnya, tunjukin a
 
 Kalau belum ada project Remotion, buat di dalam folder what-if. Baca beats.md, pakai audio dan visual dari raw/, dan mulai narration.mp3 dari detik nol. Buat video vertikal 1080 x 1920. Pakai script.txt untuk caption, tapi sinkronkan dengan MP3. Kalau aset atau timestamp-nya belum ada, bilang bagian mana yang kurang. Jangan tebak. Jangan ubah file asli di raw/. Jalankan Remotion Studio dan kasih link preview lokalnya.`,
         },
+      ],
+    },
+    {
+      paragraphs: [
+        "Pas preview kebuka, play pakai suara. Kalau gambarnya ganti telat, kasih dia detiknya pakai satu kalimat ini:",
       ],
       code: [
         `Di [timestamp preview], geser transisi ke [kata atau detik yang benar]. Bagian lain jangan diubah. Buka preview lagi.`,
