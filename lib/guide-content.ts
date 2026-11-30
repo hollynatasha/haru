@@ -54,6 +54,428 @@ type Section = {
 };
 
 export const GUIDE_BODIES: Record<string, Section[]> = {
+  "motion": [
+    {
+      paragraphs: [
+        "Video pendeknya cuma nunjukin hasil. Di sini prosesnya.",
+        "Yang dibikin itu motion graphics berbasis kode. UI, typography, grafik, promo produk. Bukan Claude ngedit semua jenis footage otomatis ya.",
+        "Claude yang nulis kodenya. Keputusan visual sama ngecek hasilnya tetep kamu.",
+      ],
+      images: [
+        {
+          src: "/blog/motion/alur.png",
+          alt: "Lima langkah alur bikin motion graphics: setup, aset dan brief, storyboard, animasi, render",
+          caption: "Langkah tiga yang paling sering dilewatin, dan itu yang bikin revisinya berantakan.",
+        },
+      ],
+    },
+    {
+      heading: "Setup",
+      icon: "plug",
+      paragraphs: [
+        "Install Claude Code ikutin docs resminya, buka terminal baru, terus cek claude --version.",
+        "Install Node.js juga. Remotion punya syarat versi macOS, cek docs mereka, jangan diasumsiin.",
+      ],
+      code: [
+        `npx create-video@latest --yes --blank my-video
+cd my-video
+npx skills add remotion-dev/skills
+npm run dev`,
+      ],
+    },
+    {
+      paragraphs: [
+        "Bikin folder project baru, jangan folder yang isinya dokumen pribadi. Pas diminta install skills, pilih Claude Code sama scope project. Baca dulu paketnya sebelum kamu approve.",
+        "Buka Claude Code dari folder itu dengan perintah claude.",
+      ],
+    },
+    {
+      heading: "Aset sama brief",
+      icon: "file-text",
+      paragraphs: [
+        "Taro logo, gambar produk, screenshot, font, sama audio di public/assets. Yang boleh kamu pake aja.",
+        "Terus siapin ini sebelum ngetik prompt apapun. Kalau bagian ini kosong, storyboardnya bakal ngarang.",
+      ],
+      code: [
+        `Audience      : siapa yang nonton
+Pesan utama   : satu kalimat aja
+Durasi        : berapa detik
+Output        : resolusi, fps, rasio
+Aset          : daftar file yang boleh dipakai
+Brand         : warna, font, tone
+CTA           : teksnya apa
+Referensi     : link + bagian mana yang kamu suka
+Jangan        : hal yang ga boleh ditampilin`,
+      ],
+    },
+    {
+      heading: "Minta storyboard dulu",
+      icon: "edit",
+      paragraphs: [
+        "Ini yang paling sering dilewatin. Kalau kamu langsung minta video jadi, salah arahnya baru ketauan setelah render.",
+      ],
+      images: [
+        {
+          src: "/blog/motion/storyboard.png",
+          alt: "Perbandingan dua cara minta: langsung minta video jadi versus minta storyboard dulu",
+          caption: "Ngubah teks jauh lebih murah daripada ngubah render.",
+        },
+      ],
+      prompts: [
+        {
+          label: "PROMPT 1 · STORYBOARD",
+          title: "Minta storyboard, belum animasi",
+          note: "Ganti isi kurung siku sama punya kamu.",
+          body: `Aku ingin membuat motion graphics menggunakan Remotion.
+Audience: [siapa].
+Pesan utama: [satu kalimat].
+Durasi: [detik]. Output: [resolusi], [fps], [rasio].
+Aset yang boleh dipakai: [daftar file].
+Brand: [warna, font, tone]. CTA: [teks].
+Referensi: [tautan + bagian yang disukai].
+
+Baca aset dan repo dulu. Jangan mengarang UI produk, metrik, testimoni atau fitur.
+Buat storyboard 4-6 scene: waktu mulai/akhir, visual, teks layar, gerakan, aset dan tujuan.
+Buat style guide ringkas: hierarki teks, spacing, warna, easing dan transition.
+Tandai aset yang belum ada sebagai placeholder. Tunggu persetujuanku sebelum implementasi.
+Jangan menyalin desain atau footage referensi secara utuh.`,
+        },
+      ],
+    },
+    {
+      heading: "Baru bikin animasinya",
+      icon: "zap",
+      paragraphs: [
+        "Kalau storyboardnya udah kamu setujuin, baru minta dia implement.",
+      ],
+      prompts: [
+        {
+          label: "PROMPT 2 · ANIMASI",
+          title: "Storyboard jadi Remotion",
+          body: `Implementasikan storyboard yang sudah disetujui dengan Remotion.
+Pisahkan scene, komponen reusable dan data copy/aset. Gunakan timing berbasis frame agar preview dan render konsisten.
+Buat composition sesuai resolusi, fps dan durasi brief.
+Pertahankan screenshot/logo asli; jangan menggambarnya ulang sampai maknanya berubah.
+Pastikan teks terbaca di ponsel dan tidak terpotong. Tambahkan safe area untuk UI platform.
+Laporkan file yang berubah dan langkah menjalankan preview.
+Jangan deploy, upload publik, commit atau push tanpa persetujuan.`,
+        },
+      ],
+    },
+    {
+      paragraphs: [
+        "Pisahin setting brand, teks, sama path aset dari scene-nya. Jadi pas revisi kamu ga perlu bongkar seluruh video.",
+        "Mulai dari satu scene dulu buat milih arah, baru lanjut ke semuanya.",
+      ],
+    },
+    {
+      heading: "Preview sama revisi",
+      icon: "search",
+      paragraphs: [
+        "Buka Remotion Studio dari dev server project kamu. Cek awal, tengah, sama akhir tiap scene.",
+        "Putar kecepatan normal, ukuran hp, dari awal sampe abis. Jangan nilai dari satu still.",
+      ],
+      prompts: [
+        {
+          label: "PROMPT 3 · REVISI",
+          title: "Revisi satu scene aja",
+          note: "Ganti [scene] sama [durasi] sesuai yang kamu liat di preview.",
+          body: `Revisi scene 3 saja. Teks judul muncul terlalu cepat.
+Tahan judul minimal [durasi] sebelum transisi dan pertahankan durasi total.
+Jangan ubah copy, warna atau timing scene lain.
+Tunjukkan perubahan file dan preview ulang bagian yang berubah.
+Laporkan bila timing yang diminta bertabrakan dengan durasi total.`,
+        },
+      ],
+      code: [
+        `Checklist sebelum render:
+
+- Teks bener, kebaca, ga overflow, ga ketutup UI platform
+- Screenshot sama angkanya sesuai produk; placeholder keliatan placeholder
+- Gerakannya ada tujuannya, ga semua objek gerak barengan
+- Ga ada frame kosong atau aset ilang; transisi awal-akhir bersih
+- Audio berlisensi, volume wajar, caption akurat
+- Udah dicek di ukuran hp, ditonton dari awal sampai habis`,
+      ],
+    },
+    {
+      heading: "Render",
+      icon: "check",
+      paragraphs: [
+      ],
+      code: [
+        `npx remotion render MyComp out/video.mp4
+open out/video.mp4`,
+      ],
+    },
+    {
+      paragraphs: [
+        "Buka file hasilnya, bukan cuma preview browser. Cek audio, frame pertama sama terakhir, durasi, sama semua transisinya.",
+        "Kalau render gagal, simpen errornya dan benerin penyebabnya. Jangan bilang udah export sebelum filenya kebuka.",
+      ],
+    },
+    {
+      heading: "Kalau yang kamu potong itu footage",
+      icon: "camera",
+      paragraphs: [
+        "Beda workflow. Ini yang aku pake buat motong talking head, bukan bikin motion graphics.",
+        "Bikin folder editing, isinya raw buat video mentah sama final buat hasil export. Video referensi taro di luar raw biar ga keikut masuk ke hasil.",
+      ],
+      code: [
+        `editing/
+├── raw/
+│   ├── talking-head.mp4
+│   └── transkrip.txt
+├── referensi.mp4      ← di luar raw, buat dianalisis aja
+└── final/`,
+      ],
+      prompts: [
+        {
+          label: "PROMPT A · ROUGH CUT",
+          title: "Potong dulu, jangan dikasih caption",
+          note: "Kalau pakai HyperFrames, ganti kalimat Remotion-nya.",
+          body: `Pakai video referensi ini buat ngikutin pace, gaya caption, dan timing animasinya. Edit footage di folder raw. Bikin rough cut dulu, potong jeda yang kepanjangan, tapi jangan sampai omonganku kedengeran buru-buru. Buka preview-nya dulu, jangan export.
+
+Pakai Remotion buat project ini. Kalau belum ada project-nya, buat di dalam folder editing dan siapkan aset dari salinan footage bila perlu. Video referensi ada di folder editing, di luar raw. Pakai untuk analisis saja; jangan masukkan klip atau audionya ke hasil. Kalau referensinya tidak bisa dibaca, minta screenshot atau catatan timing. Jangan tebak gayanya.
+
+Jangan ubah atau hapus file asli di raw. Pakai transkrip kalau ada. Pertahankan urutan omonganku, kecuali ada beberapa take dan kamu perlu memilih yang paling utuh. Untuk pass pertama, jangan tambahkan caption, musik, atau animasi dulu. Buat preview yang bisa aku putar dan kasih aku link lokalnya.`,
+        },
+        {
+          label: "PROMPT B · CAPTION",
+          title: "Kalau cut-nya udah enak",
+          body: `Pertahankan cut dan audio yang udah aku setujui. Tambahin caption dari omonganku dan animasi seperlunya, pakai referensi buat gaya dan timing. Pastikan caption sinkron dan nggak nutup muka. Buka preview versi ini, jangan export dulu.`,
+        },
+        {
+          label: "PROMPT C · EXPORT",
+          title: "Kalau preview final udah pas",
+          body: `Export jadi MP4 dan simpan ke folder final.
+
+Pakai ukuran 1080 x 1920 untuk Reels. Simpan sebagai final/edit-v1.mp4, relatif ke folder editing; pakai nomor versi baru kalau file-nya sudah ada. Setelah render selesai, pastikan file bisa dibuka dan audio ikut masuk, lalu kasih aku lokasi file-nya.`,
+        },
+      ],
+    },
+    {
+      paragraphs: [
+        "Buat revisi kecil, pakai satu kalimat ini aja biar dia ga ngubah yang lain:",
+      ],
+      code: [
+        `Di [timestamp preview], [jelasin yang mau diganti]. Bagian lain jangan diubah. Buka preview lagi.`,
+      ],
+    },
+    {
+      heading: "Kalau mentok",
+      icon: "help",
+      paragraphs: [
+      ],
+      code: [
+        `claude ga ketemu       → buka terminal baru, ikutin perbaikan PATH di docs
+Aset ilang             → cek path sama huruf besar-kecilnya
+Timing kerasa cepet    → kurangin kata atau tambah waktu baca
+Preview bagus, export salah → cek composition, fps, durasi, aset saat render
+Revisi ngerusak scene lain  → balik ke perubahan kecil, review diff`,
+      ],
+    },
+    {
+      heading: "Sumber",
+      icon: "link",
+      paragraphs: [
+        "Cek lisensi Remotion, font, musik, sama asetnya sebelum kamu pake komersial.",
+      ],
+      code: [
+        `https://code.claude.com/docs/en/setup
+https://www.remotion.dev/docs
+https://www.remotion.dev/docs/ai/skills
+https://www.remotion.dev/docs/your-first-video`,
+      ],
+    },
+  ],
+  "what-if": [
+    {
+      paragraphs: [
+        "Yang huss huss huss itu. Polanya simpel: satu aturan aneh, masalahnya makin gede, terus ada twist di akhir.",
+        "Urutannya penting. Voice-over dulu, baru gambar. Kalau kebalik, timing-nya bakal meleset terus.",
+      ],
+      images: [
+        {
+          src: "/blog/what-if/alur.png",
+          alt: "Enam langkah bikin video What If: referensi, skrip baru, voice-over, catat timing, rakit, export",
+          caption: "Yang nentuin semua transisi itu langkah empat.",
+        },
+      ],
+    },
+    {
+      heading: "Folder",
+      icon: "file-text",
+      paragraphs: [
+      ],
+      code: [
+        `what-if/
+├── raw/
+│   ├── script.txt
+│   ├── narration.mp3
+│   ├── scene-01.png
+│   ├── scene-02.png
+│   └── scene-03.png
+├── beats.md
+└── final/`,
+      ],
+    },
+    {
+      heading: "1. Referensi jadi skrip kamu",
+      icon: "edit",
+      paragraphs: [
+        "Pilih satu klip yang polanya jelas. Masukin ke ChatGPT, minta transkripnya. Kalau audionya ga kebaca, ambil subtitle-nya.",
+        "Terus paste transkrip itu bareng ide kamu.",
+      ],
+      prompts: [
+        {
+          label: "PROMPT 1 · TRANSKRIP",
+          title: "Transkrip klip referensi",
+          body: `Transkrip ucapan di klip ini. Kalau bagian tertentu nggak kedengaran, tandai, jangan ditebak. Kalau yang bisa kamu baca cuma caption, bilang transkripnya diambil dari caption.`,
+        },
+        {
+          label: "PROMPT 2 · SKRIP BARU",
+          title: "Ambil polanya, bukan kalimatnya",
+          note: "Ini yang bikin hasilnya jadi punya kamu, bukan jiplakan.",
+          body: `Ambil pola ceritanya aja, jangan copy kalimatnya. Bikin skrip baru dari ide aku.
+
+Ide aku: [isi idemu]. Format: [What If / In This Town].
+Tulis VO bahasa Indonesia sekitar 20-30 detik: buka dengan premisnya, tunjukin apa yang terjadi, lalu tutup dengan payoff. Pisahkan teks VO yang siap dipaste ke ElevenLabs dari daftar visual per scene. Pakai karakter, kejadian, dan ending baru.`,
+        },
+      ],
+    },
+    {
+      heading: "2. Voice-over",
+      icon: "mic",
+      paragraphs: [
+        "Buka ElevenLabs, Text to Speech, paste VO-nya aja. Jangan ikut daftar visualnya.",
+        "Pilih suara yang natural ngomong Indonesia, klik Generate, terus dengerin sampai habis. Kalau jedanya kecepetan, pisahin kalimatnya dan generate ulang.",
+        "Download MP3-nya, rename jadi narration.mp3, taro di raw. Kalau angka dibacanya aneh, tulis sepuluh, jangan 10.",
+        "Paket gratis ElevenLabs cuma buat nonkomersial dan minta atribusi. Cek dulu kalau videonya mau kamu monetisasi.",
+      ],
+    },
+    {
+      heading: "3. Catat timing",
+      icon: "clock",
+      paragraphs: [
+        "Ini bagian yang ga bisa ditebak. Putar MP3-nya, catat detik tiap gambar harus ganti.",
+      ],
+      images: [
+        {
+          src: "/blog/what-if/beats.png",
+          alt: "Garis waktu audio dengan empat penanda: 0:00 colokan, 0:04 antrean, 0:08 counter jadi 10, 0:12 terminal",
+          caption: "Ambil dari audio yang udah jadi, bukan dari perkiraan panjang skrip.",
+        },
+      ],
+    },
+    {
+      heading: "4. Rakit videonya",
+      icon: "zap",
+      paragraphs: [
+        "Buka Claude Desktop, Code, Local, Open folder, pilih folder what-if.",
+      ],
+      prompts: [
+        {
+          label: "PROMPT 3 · RAKIT",
+          title: "Susun jadi video, preview dulu",
+          body: `Pakai Remotion. Susun gambar sesuai urutan cerita dan ganti scene pas narasinya masuk ke bagian berikutnya. Buka preview-nya dulu, jangan export.
+
+Kalau belum ada project Remotion, buat di dalam folder what-if. Baca beats.md, pakai audio dan visual dari raw/, dan mulai narration.mp3 dari detik nol. Buat video vertikal 1080 x 1920. Pakai script.txt untuk caption, tapi sinkronkan dengan MP3. Kalau aset atau timestamp-nya belum ada, bilang bagian mana yang kurang. Jangan tebak. Jangan ubah file asli di raw/. Jalankan Remotion Studio dan kasih link preview lokalnya.`,
+        },
+      ],
+      code: [
+        `Di [timestamp preview], geser transisi ke [kata atau detik yang benar]. Bagian lain jangan diubah. Buka preview lagi.`,
+      ],
+    },
+    {
+      heading: "5. Export",
+      icon: "check",
+      paragraphs: [
+      ],
+      prompts: [
+        {
+          label: "PROMPT 4 · EXPORT",
+          title: "Kalau timing-nya udah pas",
+          body: `Export jadi MP4 dan simpan ke folder final.
+
+Simpan sebagai final/what-if-v1.mp4, relatif ke folder what-if. Pakai nomor versi baru kalau file sudah ada. Cek file bisa dibuka, audio ikut masuk, dan durasinya sesuai preview. Kasih aku lokasi file-nya.`,
+        },
+      ],
+    },
+    {
+      heading: "Versi In This Town",
+      icon: "refresh",
+      paragraphs: [
+        "Ganti pembukanya jadi Di kota ini, terus pindahin latarnya ke tempat umum. Halte, warung, antrean ATM.",
+        "Kata-katanya berubah berarti audionya berubah. Generate ulang voice-over-nya dan catat ulang timing-nya. Jangan pakai beats.md yang lama.",
+      ],
+    },
+  ],
+  "recreate-ui": [
+    {
+      paragraphs: [
+        "Ada Claude Skill yang bisa baca screenshot terus bantu bikin ulang tampilannya. Tapi yang kepake itu bukan niru satu app utuh.",
+        "Yang bener: ambil satu flow. Contohnya kuis tiga soal yang hasilnya langsung keluar. Kasih dua screenshot desain kamu sendiri, halaman soal sama halaman hasil.",
+        "Pakai desain punya kamu atau yang kamu boleh pakai. Bukan buat ngejiplak produk orang.",
+      ],
+      images: [
+        {
+          src: "/blog/recreate-ui/alur.png",
+          alt: "Tiga langkah: pecah flow-nya, bikin versi sendiri, tes beneran",
+          caption: "Tombol yang cantik tapi ga jalan itu belum jadi.",
+        },
+      ],
+    },
+    {
+      heading: "Pecah flow-nya dulu",
+      icon: "search",
+      paragraphs: [
+        "Jangan langsung minta dibikinin. Minta dia jelasin alurnya dulu, biar kamu tau dia ngerti atau engga.",
+      ],
+      code: [
+        `Pecah dulu flow-nya. Orang klik apa, habis itu ke mana, dan kapan skornya muncul?`,
+      ],
+    },
+    {
+      heading: "Simpan aturannya jadi skill",
+      icon: "sparkles",
+      paragraphs: [
+        "Ini bagian yang enak. Sekali bikin, besok tinggal panggil, ga usah brief dari nol lagi.",
+      ],
+      prompts: [
+        {
+          label: "PROMPT · BIKIN SKILL",
+          title: "Skill recreate-ui",
+          body: `Buat project skill bernama recreate-ui di .claude/skills/recreate-ui/SKILL.md.
+
+Saat dipanggil, baca screenshot milikku, tulis satu user flow dan kriteria berhasil, buat versi original dengan dummy data, lalu uji di ukuran HP dan desktop. Tanyakan sebelum memperluas scope. Jangan publish.`,
+        },
+      ],
+    },
+    {
+      heading: "Manggilnya",
+      icon: "zap",
+      paragraphs: [
+        "Jalanin dari project tempat file itu dibuat.",
+      ],
+      code: [
+        `/recreate-ui`,
+      ],
+    },
+    {
+      paragraphs: [
+        "Kalau mau kepake di project lain di komputer yang sama, taro di lokasi personal: ~/.claude/skills/recreate-ui/SKILL.md",
+      ],
+    },
+    {
+      heading: "Terakhir, tes beneran",
+      icon: "check",
+      paragraphs: [
+        "Coba dari jawab soal pertama sampai skornya keluar. Jawaban salah, jawaban bener, refresh, terus cek tampilan hp.",
+        "Kalau tombolnya cuma cantik tapi ga jalan, ya belum jadi.",
+      ],
+    },
+  ],
   "photobooth-natal": [
     {
       paragraphs: [

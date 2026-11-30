@@ -107,6 +107,33 @@ export const ABOUT_ME = {
 
 export const GUIDES = [
   {
+    slug: "motion",
+    category: "WORKFLOW",
+    title: "BIKIN MOTION GRAPHICS PAKAI CLAUDE CODE",
+    description:
+      "Storyboard, animasi, revisi, render. Plus tiga prompt buat motong talking head. Semuanya tinggal copy.",
+    readMinutes: 11,
+    publishedAt: "2026-11-30",
+  },
+  {
+    slug: "what-if",
+    category: "COPY PASTE",
+    title: "BIKIN VIDEO WHAT IF / IN THIS TOWN",
+    description:
+      "Yang huss huss huss itu. Referensi jadi skrip kamu, voice-over, catat timing, rakit, export. Empat prompt, tinggal copy.",
+    readMinutes: 8,
+    publishedAt: "2026-11-30",
+  },
+  {
+    slug: "recreate-ui",
+    category: "AI TUTORIAL",
+    title: "RECREATE UI: SATU FLOW, BUKAN SELURUH APP",
+    description:
+      "Claude baca screenshot desain kamu terus bikin ulang alurnya. Simpan aturannya jadi skill, besok tinggal panggil.",
+    readMinutes: 5,
+    publishedAt: "2026-11-30",
+  },
+  {
     slug: "photobooth-natal",
     category: "COPY PASTE",
     title: "PHOTOBOOTH NATAL, TINGGAL COPY PROMPTNYA",
