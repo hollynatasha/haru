@@ -154,6 +154,25 @@ export default function SkydivePage() {
 
       <article className="bg-white px-6 py-16 sm:py-20">
         <div className="mx-auto max-w-3xl space-y-14">
+          <figure>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/blog/skydive/filmstrip-mobile.png"
+              alt="Diagram OpenAI: computer use lama kirim screenshot satu per satu, Skydive streaming video dan suara terus-menerus."
+              className="mx-auto w-full max-w-sm h-auto sm:hidden"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/blog/skydive/filmstrip.png"
+              alt="Diagram OpenAI: computer use lama kirim screenshot satu per satu, Skydive streaming video dan suara terus-menerus."
+              className="hidden w-full h-auto sm:block"
+            />
+            <figcaption className="mt-3 font-serif italic text-sm text-black-coffee/60 text-center">
+              Bedanya sama computer use yang lama: Skydive lihat layar terus,
+              bukan screenshot satu-satu. Diagram resmi OpenAI.
+            </figcaption>
+          </figure>
+
           <div>
             <SectionHeading id="setup" step="01">
               Cari Skydive di ChatGPT Desktop
@@ -192,19 +211,28 @@ export default function SkydivePage() {
                 &middot; <A href={PROMO_URL}>Cek promo</A>
               </p>
             </div>
-            <div className="mt-8 rounded-xl border border-dashed border-jacarta/40 bg-jacarta/[0.03] p-6 text-center">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-blush-deep">
-                [SLOT SCREENSHOT — BELUM DIISI]
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-black-coffee/70">
-                Screenshot sidebar ChatGPT Desktop kamu sendiri, kasih panah ke
-                ikon Skydive dekat profil. Simpan ke{" "}
-                <code className="font-mono text-[12px] text-jacarta">
-                  /public/blog/skydive/sidebar.png
-                </code>
-                .
-              </p>
-            </div>
+            <figure className="mt-8">
+              <div className="grid gap-4 sm:grid-cols-2">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/blog/skydive/sidebar.png"
+                  alt="Sidebar ChatGPT Desktop dengan ikon Skydive di dekat nama profil dan tooltip Open Skydive."
+                  loading="lazy"
+                  className="w-full h-auto rounded-lg border border-line"
+                />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/blog/skydive/dock.png"
+                  alt="Ikon aplikasi Skydive di Dock macOS, di sebelah ikon ChatGPT."
+                  loading="lazy"
+                  className="w-full h-auto rounded-lg border border-line"
+                />
+              </div>
+              <figcaption className="mt-3 font-serif italic text-sm text-black-coffee/60 text-center">
+                Kiri: ikon Skydive di bawah sidebar, dekat profil. Kanan: ikon
+                aplikasinya di Dock. Dua-duanya screenshot resmi OpenAI.
+              </figcaption>
+            </figure>
           </div>
 
           <div>
@@ -365,19 +393,6 @@ export default function SkydivePage() {
                 }}
               />
             </div>
-            <div className="mt-8 rounded-xl border border-dashed border-jacarta/40 bg-jacarta/[0.03] p-6 text-center">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-blush-deep">
-                [SLOT HASIL DEMO — PASANG SETELAH DIREKAM]
-              </p>
-              <p className="mt-3 text-sm leading-relaxed text-black-coffee/70">
-                Gambar PDF → tiga slide Canva dari demo asli. Crop nama akun,
-                URL portal, dan data kelas dulu. Simpan ke{" "}
-                <code className="font-mono text-[12px] text-jacarta">
-                  /public/blog/skydive/hasil.png
-                </code>
-                .
-              </p>
-            </div>
             <p className="mt-8 text-base sm:text-lg leading-[1.8] text-black-coffee/85">
               Kalau mau pakai suara, nggak perlu bacain prompt panjangnya.
               Bilang aja satu-satu:{" "}
@@ -404,7 +419,13 @@ export default function SkydivePage() {
             <div className="mt-6 overflow-hidden rounded-xl border border-line bg-black-coffee">
               <div className="relative aspect-video">
                 {/* Shows through when YouTube cannot load, so the frame is never a blank box. */}
-                <p className="absolute inset-0 flex items-center justify-center px-6 text-center font-serif italic text-sm text-cream/70">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="/blog/skydive/video-poster.jpg"
+                  alt="Kartu judul demo resmi OpenAI Skydive."
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <p className="absolute inset-x-0 bottom-4 px-6 text-center font-serif italic text-sm text-white drop-shadow">
                   Video nggak kebuka di sini? Pakai tombol di bawah.
                 </p>
                 <iframe
