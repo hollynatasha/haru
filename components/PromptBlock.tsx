@@ -11,6 +11,9 @@ export type PromptBlockData = {
   note?: string;
   /** The prompt itself, pasted verbatim into the model. */
   body: string;
+  /** Copy-button wording, for pages that run in another language. */
+  copyLabel?: string;
+  copiedLabel?: string;
 };
 
 function CopyIcon({ done }: { done: boolean }) {
@@ -101,7 +104,9 @@ export function PromptBlock({ prompt }: { prompt: PromptBlockData }) {
           className="inline-flex shrink-0 items-center gap-2 rounded-full bg-jacarta px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-cream transition-colors hover:bg-black-coffee"
         >
           <CopyIcon done={copied} />
-          {copied ? "Copied" : "Copy"}
+          {copied
+            ? (prompt.copiedLabel ?? "Copied")
+            : (prompt.copyLabel ?? "Copy")}
         </button>
       </div>
 
