@@ -431,104 +431,209 @@ def parse_guides():
     return out
 
 
-def thumb(g):
-    art = ART.get(g["slug"], {})
-    lines = art.get("lines") or wrap(smart_title(g["title"]))
-    hl = art.get("hl")
-    sprite = art.get("sprite") or CATEGORY_SPRITE.get(g["category"], "spark")
-    tag = CATEGORY_TAG.get(g["category"], "#guide")
-    year = g["publishedAt"][:4]
+# ---------------------------------------------------------------- variants
+# Five layouts so the grid does not read as one template with the words
+# swapped. Assigned by position in date order, so neighbours never match.
+BG = {"cream": CREAM, "white": "#faf8f3", "lilac": "#ece4f8", "mint": "#e7efe6"}
 
-    b = '<rect width="%s" height="%s" fill="%s"/>' % (W, H, CREAM)
-    for gy in range(0, H, 26):
-        for gx in range(0, W, 26):
-            b += '<circle cx="%s" cy="%s" r="1.7" fill="%s" opacity="0.16"/>' % (
-                gx + 13, gy + 13, INK)
 
-    # sprite in a hairline frame, right side
-    px = 13
-    sp, sw, sh = sprite_svg(sprite, 0, 0, px)
-    box = 250
-    bx, by = W - M - box, 150
-    b += ('<rect x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" '
-          'stroke-width="2"/>') % (bx, by, box, box, PINK)
-    b += '<g transform="translate(%s,%s)">%s</g>' % (
-        bx + (box - sw) / 2, by + (box - sh) / 2, sp)
+def dots(bg, step=26, op="0.16", color=INK):
+    s = '<rect width="%s" height="%s" fill="%s"/>' % (W, H, bg)
+    for gy in range(0, H, step):
+        for gx in range(0, W, step):
+            s += '<circle cx="%s" cy="%s" r="1.7" fill="%s" opacity="%s"/>' % (
+                gx + step // 2, gy + step // 2, color, op)
+    return s
 
-    # pixel arrow from the headline area into the frame
-    b += pixel_arrow(M + 430, 150, bx - 26, by + 26, bow=-90, cell=11, fill=INK)
 
-    # headline
-    size = 74 if len(lines) <= 2 else 58
-    # Shrink until the longest line clears the sprite frame.
-    room = bx - M - 34
-    while size > 42 and max(adv(ln, size, -2) for ln in lines) > room:
+def micro(tag, year, accent, *, ink=INK, on_light=True):
+    s = text(M, 62, "@hollynst", size=19, family=MONO, weight="700", ls="2.2", fill=ink)
+    s += text(W - M, 56, "( %s )" % year, size=19, family=MONO, weight="700",
+              ls="2", anchor="end", fill=ink)
+    s += text(W - M - 24, 84, "full guide", size=19, family=MONO, weight="700",
+              ls="2", anchor="end", fill=ink)
+    s += ('<path d="M%s,%s l0,15 m-5.5,-6.5 l5.5,6.5 l5.5,-6.5" stroke="%s" '
+          'stroke-width="2.4" fill="none" stroke-linecap="round" '
+          'stroke-linejoin="round"/>') % (W - M - 8, 70, ink)
+    tw = len(tag) * 11.6 + 30
+    s += pill(W - M - tw, 100, tw, 34, accent, tag, size=18, color=WHITE,
+              family=MONO, weight="700", ls="0.6")
+    return s
+
+
+def route_pill(slug, y, fill=LILAC, x=M):
+    route = "/ai-resources/%s" % slug
+    rw = min(26 + len(route) * 11.4, 470)
+    s = pill(x, y, rw, 56, fill, route, size=22, weight="500")
+    s += '<circle cx="%s" cy="%s" r="28" fill="%s"/>' % (x + rw + 16, y + 28, fill)
+    s += ('<path d="M%s,%s l17,-17 m0,0 l-12,0 m12,0 l0,12" stroke="%s" '
+          'stroke-width="2.6" fill="none" stroke-linecap="round" '
+          'stroke-linejoin="round"/>') % (x + rw + 8, y + 37, INK)
+    return s
+
+
+def headline(lines, hl, *, x, y, size, room, ink=INK, swipe=LAVENDER, anchor="start"):
+    """Returns (svg, end_x_of_last_line, size_used)."""
+    while size > 40 and max(adv(ln, size, -2) for ln in lines) > room:
         size -= 2
     gap = size * 1.12
-    y = 300 if len(lines) <= 2 else 268
+    out, last_end = "", x
     for i, ln in enumerate(lines):
         ly = y + i * gap
+        lx = x - adv(ln, size, -2) if anchor == "end" else x
         if hl and hl.lower() in ln.lower():
             idx = ln.lower().index(hl.lower())
             before, word, after = ln[:idx], ln[idx:idx + len(hl)], ln[idx + len(hl):]
-            bw = adv(before, size, -2)
-            ww = adv(word, size, -2)
+            bw, ww = adv(before, size, -2), adv(word, size, -2)
             pad = size * 0.2
-            b += ('<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"/>'
-                  % (M + bw - pad, ly - size * 0.8, ww + pad * 2.4, size * 1.06,
-                     size * 0.53, LAVENDER))
-            b += text(M, ly, before, size=size, weight="700", ls="-2")
-            b += text(M + bw, ly, word, size=size, weight="700", ls="-2", italic=True)
-            # Punctuation hugs the word; a following word gets the swipe's padding.
+            out += ('<rect x="%s" y="%s" width="%s" height="%s" rx="%s" fill="%s"/>'
+                    % (lx + bw - pad, ly - size * 0.8, ww + pad * 2.4,
+                       size * 1.06, size * 0.53, swipe))
+            out += text(lx, ly, before, size=size, weight="700", ls="-2", fill=ink)
+            out += text(lx + bw, ly, word, size=size, weight="700", ls="-2",
+                        fill=ink, italic=True)
             lead = pad * 0.3 if after[:1] in ",.:;!?" else pad * 1.6
-            b += text(M + bw + ww + lead, ly, after, size=size, weight="700", ls="-2")
-            last_end = M + bw + ww + lead + adv(after, size, -2)
+            out += text(lx + bw + ww + lead, ly, after, size=size, weight="700",
+                        ls="-2", fill=ink)
+            last_end = lx + bw + ww + lead + adv(after, size, -2)
         else:
-            b += text(M, ly, ln, size=size, weight="700", ls="-2")
-            last_end = M + adv(ln, size, -2)
+            out += text(lx, ly, ln, size=size, weight="700", ls="-2", fill=ink)
+            last_end = lx + adv(ln, size, -2)
+    return out, last_end, size
 
-    # micro text
-    b += text(M, 62, "@hollynst", size=19, family=MONO, weight="700", ls="2.2", fill=INK)
-    b += text(W - M, 56, "( %s )" % year, size=19, family=MONO, weight="700",
-              ls="2", anchor="end")
-    b += text(W - M - 24, 84, "full guide", size=19, family=MONO, weight="700",
-              ls="2", anchor="end")
-    b += ('<path d="M%s,%s l0,15 m-5.5,-6.5 l5.5,6.5 l5.5,-6.5" stroke="%s" '
-          'stroke-width="2.4" fill="none" stroke-linecap="round" '
-          'stroke-linejoin="round"/>') % (W - M - 8, 70, INK)
-    tw = len(tag) * 11.6 + 30
-    b += pill(W - M - tw, 100, tw, 34, PINK, tag, size=18, color=WHITE,
-              family=MONO, weight="700", ls="0.6")
 
-    # annotation with leader line into the sprite frame
+def v_frame(g, lines, hl, sp_name, tag, accent):
+    """Headline left, sprite in a hairline frame, pixel arc into it."""
+    b = dots(BG["cream"])
+    px, box = 13, 250
+    bx, by = W - M - box, 150
+    sp, sw, sh = sprite_svg(sp_name, 0, 0, px)
+    b += ('<rect x="%s" y="%s" width="%s" height="%s" fill="none" stroke="%s" '
+          'stroke-width="2"/>') % (bx, by, box, box, accent)
+    b += '<g transform="translate(%s,%s)">%s</g>' % (
+        bx + (box - sw) / 2, by + (box - sh) / 2, sp)
+    b += pixel_arrow(M + 430, 150, bx - 26, by + 26, bow=-90, cell=11)
+    hsvg, end, size = headline(lines, hl, x=M, y=300 if len(lines) <= 2 else 268,
+                               size=74 if len(lines) <= 2 else 58, room=bx - M - 34)
+    b += hsvg
+    if end + 26 + adv("**", size * 1.1) < bx - 34:
+        b += text(end + 26, (300 if len(lines) <= 2 else 268) +
+                  (len(lines) - 1) * size * 1.12, "**", size=size * 1.1, weight="700")
     ax, ay = bx - 232, by + box + 54
     b += '<line x1="%s" y1="%s" x2="%s" y2="%s" stroke="%s" stroke-width="2"/>' % (
-        ax + 190, ay + 18, bx + 18, by + box - 6, PINK)
-    note = "%s menit, gratis" % g["readMinutes"]
-    b += '<rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>' % (ax, ay, 196, 54, PINK)
-    b += text(ax + 16, ay + 24, g["category"].lower(), size=17, fill=WHITE,
-              family=MONO, weight="700")
-    b += text(ax + 16, ay + 44, note, size=17, fill=WHITE, family=MONO, weight="700")
+        ax + 190, ay + 18, bx + 18, by + box - 6, accent)
+    b += '<rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>' % (ax, ay, 196, 54, accent)
+    b += text(ax + 16, ay + 24, g["category"].lower(), size=17, fill=WHITE, family=MONO, weight="700")
+    b += text(ax + 16, ay + 44, "%s menit, gratis" % g["readMinutes"], size=17,
+              fill=WHITE, family=MONO, weight="700")
+    b += route_pill(g["slug"], H - 112)
+    b += star(M - 20, 392, 13)
+    b += star(W - 96, H - 92, 17)
+    return b, accent
 
-    # route pill + arrow button
-    route = "/ai-resources/%s" % g["slug"]
-    rw = min(26 + len(route) * 11.4, 470)
-    b += pill(M, H - 112, rw, 56, LILAC, route, size=22, weight="500")
-    b += '<circle cx="%s" cy="%s" r="28" fill="%s"/>' % (M + rw + 16, H - 84, LILAC)
-    b += ('<path d="M%s,%s l17,-17 m0,0 l-12,0 m12,0 l0,12" stroke="%s" '
-          'stroke-width="2.6" fill="none" stroke-linecap="round" '
-          'stroke-linejoin="round"/>') % (M + rw + 8, H - 75, INK)
 
-    # glyph furniture
-    # Asterisks ride the end of the last line, but only where they fit.
-    ast_size = size * 1.1
-    ast_x = last_end + 26
-    if ast_x + adv("**", ast_size) < bx - 34:
-        b += text(ast_x, y + (len(lines) - 1) * gap, "**", size=ast_size,
-                  weight="700", fill=INK)
-    b += star(M - 20, 392, 13, INK)
-    b += star(W - 96, H - 92, 17, INK)
-    b += star(bx - 34, by - 40, 10, PURPLE)
+def v_band(g, lines, hl, sp_name, tag, accent):
+    """Reversed type in a purple band, sprite riding its top edge."""
+    b = dots(BG["mint"], op="0.14")
+    top, bh = 236, 212
+    b += '<rect x="0" y="%s" width="%s" height="%s" fill="%s"/>' % (top, W, bh, PURPLE)
+    sp, sw, sh = sprite_svg(sp_name, 0, 0, 15)
+    sx, sy = W - M - sw - 20, top - sh // 2 - 10
+    b += '<g transform="translate(%s,%s)">%s</g>' % (sx, sy, sp)
+    hsvg, end, size = headline(lines, hl, x=M, y=top + 92, size=62,
+                               room=sx - M - 40, ink=CREAM, swipe=accent)
+    b += hsvg
+    b += text(M, top + bh + 76, "%s · %s menit · gratis" % (g["category"].lower(),
+              g["readMinutes"]), size=21, family=MONO, weight="700", fill=PURPLE)
+    b += route_pill(g["slug"], H - 108, fill=LILAC)
+    b += text(W - M, H - 76, "**", size=74, weight="700", anchor="end")
+    for i in range(3):
+        b += star(M + 10 + i * 34, 170, 11, PURPLE)
+    return b, accent
+
+
+def v_split(g, lines, hl, sp_name, tag, accent):
+    """Sprite panel left, headline ranged right."""
+    b = dots(BG["cream"], op="0.12")
+    panel = 430
+    b += '<rect x="0" y="0" width="%s" height="%s" fill="%s"/>' % (panel, H, BG["lilac"])
+    sp, sw, sh = sprite_svg(sp_name, 0, 0, 20)
+    b += '<g transform="translate(%s,%s)">%s</g>' % ((panel - sw) / 2, (H - sh) / 2, sp)
+    b += ('<line x1="%s" y1="0" x2="%s" y2="%s" stroke="%s" stroke-width="2" '
+          'stroke-dasharray="4 10"/>') % (panel, panel, H, PURPLE)
+    hsvg, end, size = headline(lines, hl, x=W - M, y=272, size=62, anchor="end",
+                               room=W - M - panel - 54, swipe=accent)
+    b += hsvg
+    b += text(W - M, H - 180, "%s · %s menit" % (g["category"].lower(), g["readMinutes"]),
+              size=21, family=MONO, weight="700", anchor="end", fill=PURPLE)
+    b += route_pill(g["slug"], H - 128, fill=LILAC, x=panel + 54)
+    b += text(panel + 54, 150, "**", size=70, weight="700")
+    b += star(W - M - 14, 150, 14, accent)
+    return b, accent
+
+
+def v_ticket(g, lines, hl, sp_name, tag, accent):
+    """Hairline ticket with a rotated mono rail and a perforated edge."""
+    b = dots(BG["white"], step=22, op="0.12")
+    b += ('<rect x="30" y="30" width="%s" height="%s" fill="none" stroke="%s" '
+          'stroke-width="2"/>') % (W - 60, H - 60, INK)
+    for gx in range(60, W - 60, 22):
+        b += '<circle cx="%s" cy="%s" r="3.4" fill="%s" opacity="0.5"/>' % (gx, H - 86, INK)
+    sp, sw, sh = sprite_svg(sp_name, 0, 0, 14)
+    sx, sy = W - M - sw - 40, H - 86 - sh - 42
+    b += '<rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>' % (
+        sx - 24, sy - 24, sw + 48, sh + 48, accent + "33")
+    b += '<g transform="translate(%s,%s)">%s</g>' % (sx, sy, sp)
+    hsvg, end, size = headline(lines, hl, x=M + 24, y=236, size=66,
+                               room=W - 2 * M - 120, swipe=LAVENDER)
+    b += hsvg
+    b += ('<g transform="translate(%s,%s) rotate(90)">%s</g>'
+          % (W - 56, 150, text(0, 0, ("%s · " % g["category"].lower()) * 3,
+                               size=17, family=MONO, weight="700", fill=GREY)))
+    b += text(M + 24, H - 200, "%s menit, gratis" % g["readMinutes"], size=22,
+              family=MONO, weight="700", fill=PURPLE)
+    b += route_pill(g["slug"], H - 170, x=M + 24)
+    b += star(M + 24, 150, 13, accent)
+    return b, accent
+
+
+def v_sticker(g, lines, hl, sp_name, tag, accent):
+    """Oversized sprite bleeding off the edge, headline low and loud."""
+    b = dots(BG["lilac"], op="0.14", color=PURPLE)
+    sp, sw, sh = sprite_svg(sp_name, 0, 0, 23)
+    # Sits clear of the micro-type and the headline; no arrow, the frame is busy.
+    b += '<g transform="translate(%s,%s) rotate(-8)">%s</g>' % (W - sw + 60, 158, sp)
+    hsvg, end, size = headline(lines, hl, x=M, y=H - 250, size=70,
+                               room=W - sw - M - 20, swipe=accent)
+    b += hsvg
+    b += text(M, H - 118, "%s · %s menit · gratis" % (g["category"].lower(),
+              g["readMinutes"]), size=21, family=MONO, weight="700", fill=PURPLE)
+    b += text(W - M, H - 60, "**", size=72, weight="700", anchor="end")
+    b += star(M + 6, 180, 15, accent)
+    return b, accent
+
+
+VARIANTS = [
+    ("frame", v_frame, PINK),
+    ("band", v_band, AMBER),
+    ("split", v_split, PINK),
+    ("ticket", v_ticket, PURPLE),
+    ("sticker", v_sticker, PINK),
+]
+
+
+def thumb(g, order=0):
+    art = ART.get(g["slug"], {})
+    lines = art.get("lines") or wrap(smart_title(g["title"]))
+    hl = art.get("hl")
+    sp_name = art.get("sprite") or CATEGORY_SPRITE.get(g["category"], "spark")
+    tag = CATEGORY_TAG.get(g["category"], "#guide")
+
+    name = art.get("variant")
+    chosen = next((v for v in VARIANTS if v[0] == name), VARIANTS[order % len(VARIANTS)])
+    _, draw, accent = chosen
+    b, accent = draw(g, lines, hl, sp_name, tag, accent)
+    b += micro(tag, g["publishedAt"][:4], accent)
 
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" width="%s" height="%s" '
            'viewBox="0 0 %s %s">%s</svg>') % (W, H, W, H, b)
@@ -537,16 +642,17 @@ def thumb(g):
     path = os.path.join(out_dir, "thumb.png")
     cairosvg.svg2png(bytestring=svg.encode(), write_to=path,
                      output_width=W * 2, output_height=H * 2)
-    return path
+    return path, chosen[0]
 
 
 if __name__ == "__main__":
-    guides = parse_guides()
+    guides = sorted(parse_guides(), key=lambda g: g["publishedAt"], reverse=True)
     only = set(sys.argv[1:])
     made = 0
-    for g in guides:
+    for i, g in enumerate(guides):
         if only and g["slug"] not in only:
             continue
-        print("wrote", thumb(g))
+        path, variant = thumb(g, i)
+        print("wrote %-58s %s" % (os.path.relpath(path, ROOT), variant))
         made += 1
     print("%d thumbnail(s) from %d guides" % (made, len(guides)))

@@ -10,7 +10,6 @@ type Props = {
   slug: string;
   category: string;
   title: string;
-  description: string;
   readMinutes: number;
   size?: Size;
   /** Mono badge in the cover's top-left, e.g. "MULAI 01" or "BARU". */
@@ -21,7 +20,6 @@ export function GuideCard({
   slug,
   category,
   title,
-  description,
   readMinutes,
   size = "standard",
   badge,
@@ -77,10 +75,7 @@ export function GuideCard({
           >
             {title}
           </h3>
-          <p className="mt-3 line-clamp-3 text-sm font-normal leading-relaxed text-black-coffee/75">
-            {description}
-          </p>
-          <p className="mt-auto pt-6 text-[10px] font-semibold uppercase tracking-[0.28em] text-jacarta">
+          <p className="mt-auto pt-5 text-[10px] font-semibold uppercase tracking-[0.28em] text-jacarta">
             Baca panduan{" "}
             <span className="inline-block transition-transform group-hover:translate-x-1">
               →

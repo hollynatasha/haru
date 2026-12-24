@@ -39,7 +39,7 @@ export default function AiResourcesPage() {
         </div>
       </section>
 
-      <section className="bg-cream-deep px-6 pb-24">
+      <section className="bg-cream px-6 pb-20">
         <ResourcesBrowser guides={guides} />
       </section>
     </>

@@ -14,17 +14,9 @@ export type BrowserGuide = {
   publishedAt: string;
 };
 
-function SectionLabel({
-  eyebrow,
-  title,
-  note,
-}: {
-  eyebrow: string;
-  title: string;
-  note?: string;
-}) {
+function SectionLabel({ eyebrow, title }: { eyebrow: string; title: string }) {
   return (
-    <div className="mb-8">
+    <div className="mb-10 text-center">
       <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
         {eyebrow}
       </p>
@@ -32,12 +24,16 @@ function SectionLabel({
         {title}
         <span className="text-jacarta">.</span>
       </h2>
-      {note && (
-        <p className="mt-3 max-w-xl text-sm leading-relaxed text-black-coffee/65">
-          {note}
-        </p>
-      )}
     </div>
+  );
+}
+
+/** Full-bleed colour band, so the three sections read as separate shelves. */
+function Band({ bg, children }: { bg: string; children: React.ReactNode }) {
+  return (
+    <section className={`-mx-6 px-6 py-16 sm:py-20 ${bg}`}>
+      <div className="mx-auto max-w-6xl">{children}</div>
+    </section>
   );
 }
 
@@ -175,7 +171,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
         </div>
       </div>
 
-      <div className="mx-auto max-w-6xl">
+      <div>
         <AnimatePresence mode="wait" initial={false}>
           {filtering ? (
             <motion.div
@@ -184,6 +180,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
+              className="mx-auto max-w-6xl"
             >
               <p className="mb-8 font-serif italic text-base text-black-coffee/70">
                 {matches.length === 0
@@ -224,13 +221,11 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
-              className="space-y-20"
             >
-              <section>
+              <Band bg="bg-cream-deep">
                 <SectionLabel
                   eyebrow="mulai dari sini"
                   title="Tiga panduan buat yang baru"
-                  note="Belum pernah pakai AI buat kerjaan beneran? Baca tiga ini dulu, urut. Sisanya bisa diacak."
                 />
                 <div className="grid gap-6 lg:grid-cols-3">
                   {starters.map((g, i) => (
@@ -242,9 +237,9 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
                     />
                   ))}
                 </div>
-              </section>
+              </Band>
 
-              <section>
+              <Band bg="bg-cream">
                 <SectionLabel eyebrow="terbaru" title="Yang baru ditulis" />
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {latest.map((g, i) => (
@@ -255,20 +250,19 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
                     />
                   ))}
                 </div>
-              </section>
+              </Band>
 
-              <section>
+              <Band bg="bg-[#ece4f8]">
                 <SectionLabel
                   eyebrow={`arsip · ${rest.length} panduan`}
                   title="Semua sisanya"
-                  note="Pakai kolom cari di atas kalau udah tau mau nyari apa."
                 />
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {rest.map((g) => (
                     <GuideCard key={g.slug} {...g} />
                   ))}
                 </div>
-              </section>
+              </Band>
             </motion.div>
           )}
         </AnimatePresence>
