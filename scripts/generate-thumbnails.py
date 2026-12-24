@@ -479,8 +479,10 @@ def thumb(g):
                      size * 0.53, LAVENDER))
             b += text(M, ly, before, size=size, weight="700", ls="-2")
             b += text(M + bw, ly, word, size=size, weight="700", ls="-2", italic=True)
-            b += text(M + bw + ww + pad * 1.6, ly, after, size=size, weight="700", ls="-2")
-            last_end = M + bw + ww + pad * 1.6 + adv(after, size, -2)
+            # Punctuation hugs the word; a following word gets the swipe's padding.
+            lead = pad * 0.3 if after[:1] in ",.:;!?" else pad * 1.6
+            b += text(M + bw + ww + lead, ly, after, size=size, weight="700", ls="-2")
+            last_end = M + bw + ww + lead + adv(after, size, -2)
         else:
             b += text(M, ly, ln, size=size, weight="700", ls="-2")
             last_end = M + adv(ln, size, -2)
