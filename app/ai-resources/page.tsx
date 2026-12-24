@@ -1,5 +1,5 @@
 import { GUIDES } from "@/lib/content";
-import { GuideCard } from "@/components/GuideCard";
+import { ResourcesBrowser } from "@/components/ResourcesBrowser";
 import { BackToHome } from "@/components/BackToHome";
 
 export const metadata = {
@@ -9,6 +9,15 @@ export const metadata = {
 };
 
 export default function AiResourcesPage() {
+  const guides = GUIDES.map((g) => ({
+    slug: g.slug,
+    category: g.category,
+    title: g.title,
+    description: g.description,
+    readMinutes: g.readMinutes,
+    publishedAt: g.publishedAt,
+  }));
+
   return (
     <>
       <section className="relative bg-cream px-6 pt-10 pb-16 sm:pt-12 sm:pb-24">
@@ -23,33 +32,15 @@ export default function AiResourcesPage() {
               RESOURCES
             </h1>
             <p className="mt-8 max-w-xl mx-auto font-serif italic text-base sm:text-lg text-black-coffee/70">
-              Free guides, prompts, and workflows from the videos.
+              {guides.length} panduan, prompt, dan workflow dari video-videoku.
+              Gratis semua.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-cream-deep px-6 py-20 sm:py-28">
-        <div className="mx-auto max-w-6xl">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
-            getting started
-          </p>
-          <h2 className="mt-4 font-serif italic text-3xl sm:text-4xl text-black-coffee">
-            Start anywhere. Most things connect<span className="text-jacarta">.</span>
-          </h2>
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {GUIDES.map((g) => (
-              <GuideCard
-                key={g.slug}
-                slug={g.slug}
-                category={g.category}
-                title={g.title}
-                description={g.description}
-                readMinutes={g.readMinutes}
-              />
-            ))}
-          </div>
-        </div>
+      <section className="bg-cream-deep px-6 pb-24">
+        <ResourcesBrowser guides={guides} />
       </section>
     </>
   );

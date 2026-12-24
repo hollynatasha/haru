@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import dynamic from "next/dynamic";
 import {
   HERO,
   VENTURES,
@@ -13,6 +14,9 @@ import {
   WHATSAPP,
 } from "@/lib/content";
 import { ContactIcons } from "./Icons";
+
+// WebGL is decoration: load it after the page is interactive, never on the server.
+const HeroField = dynamic(() => import("./HeroField"), { ssr: false });
 
 function useTypewriter(text: string, startDelay = 700, charDelay = 45) {
   const [output, setOutput] = useState("");
@@ -197,6 +201,8 @@ export function Hero() {
       onMouseLeave={handleMouseLeave}
       className="relative min-h-screen bg-white flex flex-col items-center justify-center px-6 py-20 overflow-hidden"
     >
+      <HeroField />
+
       <nav className="absolute top-6 sm:top-8 left-1/2 -translate-x-1/2 flex items-center gap-5 sm:gap-8 z-20">
         <Link
           href="/ai-resources"
