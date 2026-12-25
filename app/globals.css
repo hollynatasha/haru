@@ -87,3 +87,29 @@ body {
     animation: none;
   }
 }
+
+/* Dot field, the same lattice the guide thumbnails use. */
+.bg-dotfield {
+  background-image: radial-gradient(
+    circle,
+    rgba(42, 32, 36, 0.14) 1.4px,
+    transparent 1.5px
+  );
+  background-size: 26px 26px;
+  background-position: 13px 13px;
+}
+
+/* Soft brand wash, for the top of a page where the type carries the weight. */
+.bg-wash {
+  background-image:
+    radial-gradient(
+      70% 55% at 18% 0%,
+      rgba(63, 42, 82, 0.1) 0%,
+      transparent 62%
+    ),
+    radial-gradient(
+      55% 45% at 88% 12%,
+      rgba(181, 96, 117, 0.12) 0%,
+      transparent 60%
+    );
+}

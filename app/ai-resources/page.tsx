@@ -20,7 +20,7 @@ export default function AiResourcesPage() {
 
   return (
     <>
-      <section className="relative bg-cream px-6 pt-10 pb-16 sm:pt-12 sm:pb-24">
+      <section className="relative bg-cream bg-wash px-6 pt-10 pb-16 sm:pt-12 sm:pb-24">
         <div className="mx-auto max-w-6xl">
           <BackToHome variant="light" />
 
