@@ -88,26 +88,14 @@ body {
   }
 }
 
-/* Fine paper grain. Texture without a visible pattern. */
+/* Soft tint sweep. Warms a flat band without a repeating pattern. */
 .bg-grain {
-  position: relative;
-}
-
-.bg-grain::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  opacity: 0.4;
-  mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
-}
-
-/* Keep content above the grain layer. */
-.bg-grain > * {
-  position: relative;
-  z-index: 1;
+  background-image: linear-gradient(
+    180deg,
+    rgba(63, 42, 82, 0.05) 0%,
+    rgba(63, 42, 82, 0) 42%,
+    rgba(181, 96, 117, 0.05) 100%
+  );
 }
 
 /* Soft brand wash, for the top of a page where the type carries the weight. */
