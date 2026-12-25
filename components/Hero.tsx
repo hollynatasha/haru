@@ -84,7 +84,9 @@ function OrbitMark({
   index: number;
   mouseRef: React.MutableRefObject<{ x: number; y: number } | null>;
 }) {
-  const isLinked = venture.href !== "#";
+  // Not `!== "#"`: once every venture has a real URL that comparison is a
+  // no-overlap type error, which fails the production build.
+  const isLinked = venture.href.startsWith("http");
   const hasLogo = "logoSrc" in venture && venture.logoSrc;
 
   const markRef = useRef<HTMLDivElement>(null);
