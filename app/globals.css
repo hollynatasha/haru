@@ -88,15 +88,26 @@ body {
   }
 }
 
-/* Dot field, the same lattice the guide thumbnails use. */
-.bg-dotfield {
-  background-image: radial-gradient(
-    circle,
-    rgba(42, 32, 36, 0.14) 1.4px,
-    transparent 1.5px
-  );
-  background-size: 26px 26px;
-  background-position: 13px 13px;
+/* Fine paper grain. Texture without a visible pattern. */
+.bg-grain {
+  position: relative;
+}
+
+.bg-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+}
+
+/* Keep content above the grain layer. */
+.bg-grain > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* Soft brand wash, for the top of a page where the type carries the weight. */

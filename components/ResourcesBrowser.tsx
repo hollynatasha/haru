@@ -222,7 +222,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
             >
-              <Band bg="bg-cream-deep bg-dotfield">
+              <Band bg="bg-cream-deep bg-grain">
                 <SectionLabel
                   eyebrow="mulai dari sini"
                   title="Tiga panduan buat yang baru"
@@ -239,7 +239,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
                 </div>
               </Band>
 
-              <Band bg="bg-cream bg-dotfield">
+              <Band bg="bg-cream bg-grain">
                 <SectionLabel eyebrow="terbaru" title="Yang baru ditulis" />
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {latest.map((g, i) => (
@@ -252,7 +252,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
                 </div>
               </Band>
 
-              <Band bg="bg-[#ece4f8] bg-dotfield">
+              <Band bg="bg-[#ece4f8] bg-grain">
                 <SectionLabel
                   eyebrow={`arsip · ${rest.length} panduan`}
                   title="Semua sisanya"

@@ -33,7 +33,7 @@ export const VENTURES = [
   },
   {
     name: "Eclipse Learns",
-    href: "#",
+    href: "https://eclipselearns.com/",
     logoSrc: "/ventures/eclipse.png",
   },
 ] as const;

@@ -102,7 +102,7 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-cream-deep bg-dotfield px-6 py-20 sm:py-28">
+      <section className="bg-cream-deep bg-grain px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-5xl">
           <div className="flex items-baseline justify-between gap-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
@@ -163,7 +163,7 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-cream bg-dotfield px-6 py-20 sm:py-28">
+      <section className="bg-cream bg-grain px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-5xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
             audience
@@ -243,7 +243,7 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-cream-deep bg-dotfield px-6 py-20 sm:py-28">
+      <section className="bg-cream-deep bg-grain px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <VideoPortfolio videos={BRAND_KIT.videoPortfolio} />
         </div>
@@ -353,7 +353,7 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-cream-deep bg-dotfield px-6 py-24 sm:py-32">
+      <section className="bg-cream-deep bg-grain px-6 py-24 sm:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
             collaborate
