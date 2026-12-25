@@ -451,36 +451,44 @@ export const BRAND_KIT = {
   workedWith: [
     {
       name: "HARMAY",
+      sector: "beauty retail",
       logoSrc: "/brands/harmay.png",
       logoWide: true,
     },
     {
       name: "Qwen",
+      sector: "AI model",
       logoSrc: "/brands/qwen.png",
     },
     {
       name: "Dola AI",
+      sector: "AI assistant",
       logoSrc: "/brands/dola-ai.png",
     },
     {
       name: "HIX AI",
+      sector: "AI writing",
       logoSrc: "/brands/hix-ai.png",
     },
     {
       name: "Trip.com",
+      sector: "travel booking",
       logoSrc: "/brands/tripcom.png",
       logoWide: true,
     },
     {
       name: "Gauth AI",
+      sector: "study app",
       logoSrc: "/brands/gauth.png",
     },
     {
       name: "Western Sydney University",
+      sector: "university",
       logoSrc: "/brands/western-sydney.png",
     },
     {
       name: "ICAN Education",
+      sector: "study abroad",
       logoSrc: "/brands/ican.png",
       logoWide: true,
     },

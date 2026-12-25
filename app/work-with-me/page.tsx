@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BRAND_KIT, SPEAKING, WHATSAPP } from "@/lib/content";
 import { BackToHome } from "@/components/BackToHome";
 import { WhatsAppIcon } from "@/components/Icons";
-import { WorkedWith } from "@/components/WorkedWith";
+import { BrandMarquee } from "@/components/BrandMarquee";
 import { VideoPortfolio } from "@/components/VideoPortfolio";
 import { SectionToggle } from "@/components/SectionToggle";
 import { CountUpStat } from "@/components/CountUpStat";
@@ -89,7 +89,7 @@ export default function WorkWithMePage() {
         className="scroll-mt-12 bg-white px-6 py-14 sm:py-20"
       >
         <div className="mx-auto max-w-5xl">
-          <WorkedWith brands={[...BRAND_KIT.workedWith]} />
+          <BrandMarquee brands={[...BRAND_KIT.workedWith]} />
 
           <div className="mt-16 text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
@@ -173,15 +173,31 @@ export default function WorkWithMePage() {
           </h2>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-2">
-            <div className="rounded-2xl bg-white border border-line p-8">
+            <div className="self-start rounded-2xl bg-white border border-line p-8">
               <p className="font-mono text-sm text-black-coffee/65">gender</p>
-              <div className="mt-6 space-y-5">
-                <Bar
-                  label="Women"
-                  pct={demographics.gender.women}
-                  emphasis
+              <div className="mt-6 flex items-end gap-6">
+                <div>
+                  <p className="font-display text-5xl sm:text-6xl text-jacarta leading-none">
+                    {demographics.gender.women}%
+                  </p>
+                  <p className="mt-2 text-sm font-bold text-black-coffee">Women</p>
+                </div>
+                <div>
+                  <p className="font-display text-3xl sm:text-4xl text-black-coffee/35 leading-none">
+                    {demographics.gender.men}%
+                  </p>
+                  <p className="mt-2 text-sm text-black-coffee/65">Men</p>
+                </div>
+              </div>
+              <div className="mt-6 flex h-2.5 w-full overflow-hidden rounded-full bg-line/80">
+                <div
+                  className="h-full bg-jacarta"
+                  style={{ width: `${demographics.gender.women}%` }}
                 />
-                <Bar label="Men" pct={demographics.gender.men} />
+                <div
+                  className="h-full bg-jacarta/30"
+                  style={{ width: `${demographics.gender.men}%` }}
+                />
               </div>
             </div>
 
