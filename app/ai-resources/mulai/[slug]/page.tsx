@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { LESSONS, lessonToText } from "@/lib/lessons";
+import { LessonIcon } from "@/components/LessonIcon";
 import { GUIDES } from "@/lib/content";
 import { LessonBody } from "@/components/LessonBody";
 import { LessonCopy } from "@/components/LessonChrome";
@@ -37,7 +38,8 @@ export default async function LessonPage({
   if (i === -1) notFound();
 
   const lesson = LESSONS[i];
-  const next = LESSONS[i + 1];
+  // Next within the track; the last chapter of a track hands off to the guides.
+  const next = LESSONS.slice(i + 1).find((l) => l.group === lesson.group);
 
   return (
     <>
@@ -61,8 +63,11 @@ export default async function LessonPage({
 
       <header className="px-6 pt-16 pb-10 text-center sm:pt-20">
         <div className="mx-auto max-w-2xl">
-          <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-jacarta">
-            Bab {pad(lesson.n)} dari {pad(LESSONS.length)}
+          <div className="flex justify-center">
+            <LessonIcon name={lesson.icon} tone={lesson.tone} size={44} />
+          </div>
+          <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.26em] text-jacarta">
+            {lesson.group} &middot; bab {pad(lesson.n)}
           </p>
           <h1 className="mt-5 text-[1.65rem] font-semibold tracking-[-0.03em] text-black-coffee leading-[1.2] sm:text-3xl">
             {lesson.title}
@@ -129,7 +134,7 @@ export default async function LessonPage({
             </span>
             <div className="scale-[0.965] rounded-t-[32px] border border-b-0 border-line bg-white px-8 pt-16 pb-10 text-center transition-transform group-hover:scale-[0.985]">
               <p className="font-mono text-[11px] uppercase tracking-[0.26em] text-jacarta">
-                {next ? `Bab ${pad(next.n)} dari ${pad(LESSONS.length)}` : "Abis ini"}
+                {next ? `${next.group} · bab ${pad(next.n)}` : "Abis ini"}
               </p>
               <p className="mt-4 text-[1.4rem] font-semibold tracking-[-0.02em] text-black-coffee">
                 {next ? next.title : "35 panduan, gratis semua"}

@@ -6,16 +6,31 @@
  * lessons stay short — they are the map, not the territory.
  */
 import type { Section } from "./guide-content";
+import type { LessonIconName } from "@/components/LessonIcon";
 
 export type LessonSection = Section & {
   /** Key into LESSON_FIGURES, rendered after this section's paragraphs. */
   figure?: string;
 };
 
+/** Chapter groups, in the order they appear on the index. */
+export const LESSON_GROUPS = [
+  "Dasar",
+  "Belajar",
+  "Produktivitas",
+  "Bikin konten",
+  "Desain",
+] as const;
+
+export type LessonGroup = (typeof LESSON_GROUPS)[number];
+
 export type Lesson = {
   slug: string;
   /** Displayed as "01", "02"… and used for prev/next order. */
   n: number;
+  group: LessonGroup;
+  icon: LessonIconName;
+  tone: "purple" | "pink" | "amber" | "green" | "blue" | "rose";
   title: string;
   /** One line under the title in the list. */
   blurb: string;
@@ -28,6 +43,9 @@ export type Lesson = {
 export const LESSONS: Lesson[] = [
   {
     slug: "apa-itu-ai",
+    group: "Dasar",
+    icon: "compass",
+    tone: "purple",
     n: 1,
     title: "Apa yang sebenernya kamu pakai",
     blurb: "Model, chatbot, agent. Tiga kata yang sering ketuker.",
@@ -68,6 +86,9 @@ export const LESSONS: Lesson[] = [
   },
   {
     slug: "nanya-yang-bener",
+    group: "Dasar",
+    icon: "stack",
+    tone: "blue",
     n: 2,
     title: "Nanya yang bener",
     blurb: "Kenapa jawabannya ngambang? Biasanya pertanyaannya ngambang.",
@@ -106,6 +127,9 @@ export const LESSONS: Lesson[] = [
   },
   {
     slug: "kasih-bahan",
+    group: "Dasar",
+    icon: "cards",
+    tone: "green",
     n: 3,
     title: "Kasih bahan, bukan cuma perintah",
     blurb: "Prompt bagus kalah sama prompt bagus yang ada bahannya.",
@@ -144,6 +168,9 @@ export const LESSONS: Lesson[] = [
   },
   {
     slug: "jangan-percaya-mentah",
+    group: "Dasar",
+    icon: "hex",
+    tone: "pink",
     n: 4,
     title: "Jangan percaya mentah-mentah",
     blurb: "Dia nggak pernah bilang \"aku nggak tau\" kalau nggak disuruh.",
@@ -182,6 +209,9 @@ export const LESSONS: Lesson[] = [
   },
   {
     slug: "kerja-bareng",
+    group: "Dasar",
+    icon: "grid",
+    tone: "purple",
     n: 5,
     title: "Kerja bareng, bukan nyuruh",
     blurb: "Satu perintah panjang biasanya kalah sama lima giliran pendek.",
@@ -218,6 +248,9 @@ export const LESSONS: Lesson[] = [
   },
   {
     slug: "bikin-alur-sendiri",
+    group: "Dasar",
+    icon: "spark",
+    tone: "amber",
     n: 6,
     title: "Bikin alur kamu sendiri",
     blurb: "Yang kamu ulang tiap minggu, itu yang layak disimpen.",
@@ -251,6 +284,178 @@ export const LESSONS: Lesson[] = [
     next: [
       { slug: "toolkit", label: "5 tool sebelum mulai project" },
       { slug: "claude-morning-brief", label: "Morning brief jam 8 pagi" },
+    ],
+  },
+  {
+    slug: "belajar-pakai-ai",
+    group: "Belajar",
+    icon: "note",
+    tone: "blue",
+    n: 7,
+    title: "Belajar tanpa nyerahin otak",
+    blurb: "Minta dijelasin, bukan minta jawaban.",
+    readMinutes: 4,
+    body: [
+      {
+        paragraphs: [
+          "Ini bagian yang paling gampang bikin kamu ngerasa produktif padahal nggak belajar apa-apa.",
+          "Kalau kamu nyalin jawaban, yang pinter dia. Kalau kamu minta dia ngetes kamu, yang pinter kamu.",
+        ],
+      },
+      {
+        heading: "Suruh dia nanya duluan",
+        paragraphs: [
+          "Paste materinya, terus minta dia bikin lima soal dari situ. Jangan minta jawabannya. Kamu jawab dulu, baru minta dia koreksi dan jelasin mana yang salah.",
+          "Bedanya kerasa pas ujian. Yang kamu inget itu yang kamu salah jawab, bukan yang kamu baca.",
+        ],
+      },
+      {
+        heading: "Minta dia bikin halaman latihan",
+        paragraphs: [
+          "Kalau materinya rumus atau konsep yang perlu diotak-atik, minta dia bikin satu file HTML yang bisa kamu buka di browser. Slider buat ganti angka, grafik yang ikut berubah, soal yang ngacak sendiri.",
+          "Satu file, nggak usah install apa-apa. Simpen di laptop, buka pas mau ngulang.",
+        ],
+      },
+      {
+        heading: "Yang tetep kamu kerjain sendiri",
+        paragraphs: [
+          "Nentuin mana yang belum kamu ngerti. Itu cuma kamu yang tau.",
+          "Dan ngecek jawabannya. Kalau kamu nggak bisa ngecek, kamu nggak lagi belajar, kamu lagi percaya.",
+        ],
+      },
+    ],
+    next: [
+      { slug: "study-with-chatgpt", label: "ChatGPT buat belajar: 13 slash command" },
+      { slug: "study-with-ai-tsinghua", label: "Study with AI: Tsinghua edition" },
+    ],
+  },
+  {
+    slug: "rapihin-hari",
+    group: "Produktivitas",
+    icon: "clock",
+    tone: "green",
+    n: 8,
+    title: "Rapihin hari kamu",
+    blurb: "Satu halaman buat semua yang biasanya kececer.",
+    readMinutes: 4,
+    body: [
+      {
+        paragraphs: [
+          "Yang bikin hari berantakan biasanya bukan kerjaannya banyak. Tapi datanya kececer di lima tempat.",
+          "Kalender di satu app, tugas di app lain, catatan di notes, deadline di chat grup.",
+        ],
+      },
+      {
+        heading: "Kumpulin dulu, baru minta diringkes",
+        paragraphs: [
+          "Paste apa yang kamu punya: jadwal, daftar tugas, catatan ngambang. Minta dia kelompokin dan tandain mana yang mendesak.",
+          "Jangan minta dia nebak prioritas kamu. Kasih tau mana yang nggak bisa diundur, biar dia nyusun di sekitar itu.",
+        ],
+      },
+      {
+        heading: "Kalau tiap hari sama, jadiin satu halaman",
+        paragraphs: [
+          "Minta dia bikin dashboard sederhana yang nunjukin hari ini apa aja, minggu ini apa aja, sama tiga hal yang harus kelar.",
+          "Isinya kamu update manual juga nggak apa-apa. Yang penting satu tempat, bukan lima.",
+        ],
+      },
+      {
+        heading: "Rutin bukan berarti harus otomatis",
+        paragraphs: [
+          "Brief pagi atau rekap mingguan baru layak dijadwalin kalau formatnya udah stabil dan kamu masih baca hasilnya.",
+          "Kalau udah nggak pernah dibaca, matiin. Notifikasi yang dilewatin tiap hari itu bukan sistem, itu suara.",
+        ],
+      },
+    ],
+    next: [
+      { slug: "life-dashboard", label: "Life dashboard: satu prompt, semua hidup kamu" },
+      { slug: "claude-calendar", label: "3 cara Claude handle calendar kamu" },
+    ],
+  },
+  {
+    slug: "bikin-konten",
+    group: "Bikin konten",
+    icon: "play",
+    tone: "rose",
+    n: 9,
+    title: "Bikin konten lebih cepet",
+    blurb: "Yang dipercepat bagian ngulangnya, bukan bagian mikirnya.",
+    readMinutes: 4,
+    body: [
+      {
+        paragraphs: [
+          "Idenya tetep dari kamu. Yang bisa dipercepat itu bagian yang kamu kerjain berulang-ulang.",
+          "Nulis ulang skrip biar lebih pendek, bikin caption lima versi, nyari di mana potongan yang enak dipakai.",
+        ],
+      },
+      {
+        heading: "Mulai dari transkrip, bukan dari kosong",
+        paragraphs: [
+          "Rekam dulu kamu ngomongin topiknya apa adanya, terus transkrip. Minta dia rapihin jadi skrip, bukan nulisin dari nol.",
+          "Hasilnya kedengeran kayak kamu, karena emang dari kamu. Yang dia kerjain cuma motong bagian yang muter-muter.",
+        ],
+      },
+      {
+        heading: "Kasih contoh yang kamu suka",
+        paragraphs: [
+          "Paste dua tiga caption lama kamu yang performanya bagus. Bilang: ikutin nada yang ini.",
+          "Satu contoh lebih ngaruh daripada tiga paragraf kamu jelasin maunya gimana.",
+        ],
+      },
+      {
+        heading: "Bagian yang jangan dikasih",
+        paragraphs: [
+          "Pendapat kamu soal sesuatu. Cerita yang kejadian ke kamu. Angka yang kamu belum cek.",
+          "Itu bagian yang bikin orang nonton kamu, bukan nonton yang lain.",
+        ],
+      },
+    ],
+    next: [
+      { slug: "what-if", label: "Bikin video what if / in this town" },
+      { slug: "short-form-video-faster", label: "Bikin video pendek lebih cepet" },
+    ],
+  },
+  {
+    slug: "desain-grafis",
+    group: "Desain",
+    icon: "pencil",
+    tone: "pink",
+    n: 10,
+    title: "Desain tanpa bisa desain",
+    blurb: "Dia bisa bikin versi. Kamu yang mutusin mana yang bener.",
+    readMinutes: 4,
+    body: [
+      {
+        paragraphs: [
+          "Yang bikin desain jelek biasanya bukan kurang ide. Tapi kebanyakan hal yang beda-beda di satu halaman.",
+          "Dua font, lima warna, empat ukuran judul. Ganti itu dulu sebelum minta tolong apa pun.",
+        ],
+      },
+      {
+        heading: "Kasih batasan, bukan selera",
+        paragraphs: [
+          "\"Bikin yang bagus\" itu nggak bisa dikerjain. \"Dua warna, satu font, judul paling besar 40px\" bisa.",
+          "Sebutin juga ukurannya mau dipakai di mana. Feed, story, sama thumbnail YouTube beda semua.",
+        ],
+      },
+      {
+        heading: "Screenshot lebih cepet daripada ngejelasin",
+        paragraphs: [
+          "Kalau kamu punya referensi, kasih gambarnya. Terus bilang bagian mana yang kamu suka: tata letaknya, jarak antar elemennya, atau warnanya.",
+          "Kalau kamu nggak nyebut bagian mana, dia nebak, dan biasanya nebak yang salah.",
+        ],
+      },
+      {
+        heading: "Mata kamu masih yang nentuin",
+        paragraphs: [
+          "Dia nggak tau kapan sesuatu kerasa sesek atau kegedean. Dia cuma tau kamu minta apa.",
+          "Jadi liat hasilnya beneran, jangan cuma baca deskripsinya. Kalau kerasa ada yang aneh, biasanya emang ada.",
+        ],
+      },
+    ],
+    next: [
+      { slug: "recreate-ui", label: "Recreate UI: satu flow, bukan seluruh app" },
+      { slug: "motion", label: "Bikin motion graphics pakai Claude Code" },
     ],
   },
 ];
