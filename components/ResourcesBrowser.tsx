@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GuideCard } from "./GuideCard";
 import { ALL_CATEGORIES, LATEST_COUNT, STARTER_SLUGS } from "@/lib/guide-meta";
+import { LessonPath } from "./LessonPath";
 
 export type BrowserGuide = {
   slug: string;
@@ -223,8 +224,12 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
               transition={{ duration: 0.18 }}
             >
               <Band bg="bg-cream-deep bg-grain">
+                <LessonPath />
+              </Band>
+
+              <Band bg="bg-cream bg-grain">
                 <SectionLabel
-                  eyebrow="mulai dari sini"
+                  eyebrow="lanjutannya"
                   title="Tiga panduan buat yang baru"
                 />
                 <div className="grid gap-6 lg:grid-cols-3">
@@ -239,7 +244,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
                 </div>
               </Band>
 
-              <Band bg="bg-cream bg-grain">
+              <Band bg="bg-cream-deep bg-grain">
                 <SectionLabel eyebrow="terbaru" title="Yang baru ditulis" />
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {latest.map((g, i) => (

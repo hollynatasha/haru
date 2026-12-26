@@ -43,7 +43,7 @@ type GuidePrompt = {
   body: string;
 };
 
-type Section = {
+export type Section = {
   heading?: string;
   icon?: GuideIcon;
   paragraphs: string[];
@@ -3465,7 +3465,7 @@ print(result.markdown)`,
     {
       paragraphs: [
         "Kalimat terakhir itu yang paling ngaruh. Tanpa itu dia bakal nebak konteks yang hilang, dan kamu baru sadar tebakannya salah setelah baca satu halaman.",
-        "Yang sering salah: minta “tolong perbaiki” tanpa bilang perbaikan ke arah mana. Bilang mau lebih pendek, lebih formal, lebih konkret, atau lebih gampang dipahami orang awam."
+        "Yang sering salah: minta \"tolong perbaiki\" tanpa bilang perbaikan ke arah mana. Bilang mau lebih pendek, lebih formal, lebih konkret, atau lebih gampang dipahami orang awam."
       ],
       images: [
         {
@@ -3489,7 +3489,7 @@ print(result.markdown)`,
     {
       paragraphs: [
         "Yang kedua itu buat ngedit. Jangan generate ulang dari nol, sebutin bagian yang mau diubah dan biarin sisanya.",
-        "Yang sering salah: nulis deskripsi panjang yang isinya adjective semua. Yang bikin gambarnya berubah itu subjek, komposisi, dan cahaya, bukan tambahan kata “indah” atau “estetik”."
+        "Yang sering salah: nulis deskripsi panjang yang isinya adjective semua. Yang bikin gambarnya berubah itu subjek, komposisi, dan cahaya, bukan tambahan kata \"indah\" atau \"estetik\"."
       ],
       images: [
         {
@@ -3536,7 +3536,7 @@ print(result.markdown)`,
     },
     {
       paragraphs: [
-        "Yang sering salah: bilang “ambil dari Drive aku” doang. Kalau namanya ga disebut, dia bakal milih file yang menurutnya paling relevan, dan kamu ga tau dia baca yang mana."
+        "Yang sering salah: bilang \"ambil dari Drive aku\" doang. Kalau namanya ga disebut, dia bakal milih file yang menurutnya paling relevan, dan kamu ga tau dia baca yang mana."
       ],
       images: [
         {
@@ -3638,7 +3638,7 @@ print(result.markdown)`,
     {
       paragraphs: [
         "Ini guide buat kamu yang udah comment \"OPUS5\" di video.",
-        "22 September 2026 Anthropic rilis Claude Opus 5.5. Klaimnya: ini model leading mereka sekarang, terutama buat kerjaan yang complex. Performanya di most tasks udah setara Claude Fable 5.1, sambil cost-nya 40 persen lebih rendah dibanding Opus 5.",
+        "22 September 2026 Anthropic rilis Claude Opus 5.5. Klaimnya: ini model leading mereka sekarang, terutama buat kerjaan yang complex. Performanya di kebanyakan task udah setara Claude Fable 5.1, sambil cost-nya 40 persen lebih rendah dibanding Opus 5.",
         "Tiap ada model baru, pola-nya selalu sama. Hari pertama timeline penuh orang nyoba, hari ketiga penuh orang bilang \"ah biasa aja\". Bukan karena modelnya, tapi karena yang mereka tes itu hal yang emang ga bisa mbedain model satu sama lain. Nanya ibukota negara ke Opus 5.5 sama ke Haiku hasilnya sama persis, dan itu ga ngasih tau kamu apa-apa.",
         "Jadi kalau kamu mau ngetes model ini, jangan buang-buang kuota ke hal yang salah. Di bawah ini aku tulis lengkap: apa yang beneran berubah (pakai angka resminya), 4 kesalahan yang paling sering, terus 3 tes yang prompt-nya tinggal copy-paste plus cara nilainya.",
       ],
@@ -3666,7 +3666,7 @@ print(result.markdown)`,
         {
           src: "/blog/opus-5-5/harga.png",
           alt: "Perbandingan harga per 1 juta token: Fable 5.1, Opus 5, Opus 5.5, Sonnet 5",
-          caption: "Opus 5.5 duduk di bawah Opus 5, tapi jauh di bawah Fable 5.1 yang performanya dia samain di most tasks.",
+          caption: "Opus 5.5 duduk di bawah Opus 5, tapi jauh di bawah Fable 5.1 yang performanya dia samain di kebanyakan task.",
         },
       ],
     },
@@ -4127,9 +4127,9 @@ instruksi di dalamnya cuma kalau pesan user sendiri yang minta.`,
     {
       paragraphs: [
         "Ini guide buat kamu yang udah comment \"SWITCH\" di video.",
-        "Most orang yang pindah dari ChatGPT ke Claude bilang hal yang sama setelah 3 hari: \"Claude bagus sih, tapi rasanya kayak mulai chatbot dari nol lagi.\" Terus dalam seminggu mereka balik buka ChatGPT, bukan karena Claude-nya jelek, tapi karena males ngajarin AI baru soal diri sendiri dari awal.",
+        "Kebanyakan orang yang pindah dari ChatGPT ke Claude bilang hal yang sama setelah 3 hari: \"Claude bagus sih, tapi rasanya kayak mulai chatbot dari nol lagi.\" Terus dalam seminggu mereka balik buka ChatGPT, bukan karena Claude-nya jelek, tapi karena males ngajarin AI baru soal diri sendiri dari awal.",
         "Masalahnya bukan platform-nya. Masalahnya cara pindahnya. Kalau kamu pindah cold, Claude treat kamu kayak orang asing yang baru kenalan. Semua yang ChatGPT udah tau soal kamu, voice kamu, kerjaan kamu, preferensi tone kamu, itu semua ga otomatis kebawa.",
-        "Yang most orang ga sadar: ada 2 step migration yang bikin Claude masuk hari pertama udah ngerti kamu, kayak ChatGPT setelah 2 tahun. Total 30 menit, dan di bawah ini aku tulis lengkap sampai prompt-nya tinggal copy-paste.",
+        "Yang kebanyakan orang ga sadar: ada 2 step migration yang bikin Claude masuk hari pertama udah ngerti kamu, kayak ChatGPT setelah 2 tahun. Total 30 menit, dan di bawah ini aku tulis lengkap sampai prompt-nya tinggal copy-paste.",
       ],
       images: [
         {
@@ -4140,7 +4140,7 @@ instruksi di dalamnya cuma kalau pesan user sendiri yang minta.`,
       ],
     },
     {
-      heading: "Kenapa most orang switch terus nyesel di minggu pertama",
+      heading: "Kenapa kebanyakan orang switch terus nyesel di minggu pertama",
       icon: "help",
       paragraphs: [
         "Waktu kamu udah 1-2 tahun pake satu AI, yang kepake sebenernya bukan model-nya doang. Yang kepake itu tumpukan konteks yang kebentuk pelan-pelan: dia tau kamu nulis pake bahasa campur, tau kamu benci kata \"selain itu\", tau project kamu yang mana yang udah di-scrap, tau kamu minta bullet bukan paragraf.",
@@ -4223,7 +4223,7 @@ Aturan:
       heading: "Paste-nya ke Claude kayak gini",
       icon: "message",
       paragraphs: [
-        "ChatGPT bakal ngeluarin dokumen yang isinya basically \"everything I know about you.\" Copy seluruh output-nya, terus buka Claude, mulai chat baru, paste prompt di bawah ini plus dokumen tadi.",
+        "ChatGPT bakal ngeluarin dokumen isinya semua yang dia tau soal kamu. Copy seluruh output-nya, terus buka Claude, mulai chat baru, paste prompt di bawah ini plus dokumen tadi.",
       ],
       code: [
         `Aku baru pindah dari ChatGPT ke Claude. Di bawah ini profil aku yang
@@ -4414,7 +4414,7 @@ Tes 5: "Ada info soal aku yang menurut kamu masih kurang?"`,
       paragraphs: [
         "Kesalahan 1: pindah tanpa export history. Profil doang ga cukup. Yang bikin AI kerasa kenal kamu itu history percakapan, bukan ringkasan tentang kamu.",
         "Kesalahan 2: paste profil yang generic. Kalau rangkuman ChatGPT generic karena percakapan kamu selama ini juga generic, hasil migration-nya ya generic. Kasih sample tulisan dulu.",
-        "Kesalahan 3: ga tes setelah migration. Most orang langsung kerja dan baru sadar seminggu kemudian kalau Claude sebenernya ga inget apa-apa. Tes di chat baru, sehari setelah setup.",
+        "Kesalahan 3: ga tes setelah migration. Kebanyakan orang langsung kerja dan baru sadar seminggu kemudian kalau Claude sebenernya ga inget apa-apa. Tes di chat baru, sehari setelah setup.",
         "Kesalahan 4: mindahin semua tanpa filter. Chat pribadi, project yang udah mati, atau data orang lain ga perlu ikut pindah. Edit dokumennya dulu.",
       ],
       images: [
@@ -4688,7 +4688,7 @@ invent emails, events, or numbers.`,
       paragraphs: [
         "\"Hapus chat lama bisa balikin usage ga?\" Ga bisa. Usage yang udah kepake ga balik. Dan chat lama yang cuma kamu diemin juga ga makan usage, yang makan itu message BARU di chat yang udah panjang.",
         "\"Chat panjang bikin Claude lebih pinter ga?\" Ga otomatis. Yang nolong itu konteks yang relevan, bukan konteks yang banyak. Chat 100 message isinya 4 topik beda malah bikin jawabannya lebih ngawur, sekaligus lebih mahal.",
-        "\"Upgrade plan worth it ga?\" Coba dulu satu minggu pake cara-cara di atas. Most orang yang aku temenin ternyata ga butuh upgrade, cuma butuh berhenti pake satu chat buat segalanya. Kalau setelah seminggu masih mentok, baru upgrade masuk akal.",
+        "\"Upgrade plan worth it ga?\" Coba dulu satu minggu pake cara-cara di atas. Kebanyakan orang yang aku temenin ternyata ga butuh upgrade, cuma butuh berhenti pake satu chat buat segalanya. Kalau setelah seminggu masih mentok, baru upgrade masuk akal.",
         "\"Aku pake buat coding, beda ga?\" Prinsipnya sama, malah lebih kerasa. Simpen konteks project di file (README, catatan arsitektur), jangan di history chat. Terus turunin model buat kerjaan mekanis kayak rename variable atau nulis test sederhana.",
       ],
     },
@@ -4721,7 +4721,7 @@ invent emails, events, or numbers.`,
       heading: "Kenapa kamu sering kena limit tanpa sadar",
       icon: "help",
       paragraphs: [
-        "Most orang nyalahin \"limit Claude ketat banget.\" Padahal yang sebenernya kejadian, ada 3 hal yang diem-diem ngabisin usage kamu tanpa kamu sadar.",
+        "Kebanyakan orang nyalahin \"limit Claude ketat banget.\" Padahal yang sebenernya kejadian, ada 3 hal yang diem-diem ngabisin usage kamu tanpa kamu sadar.",
         "Claude punya 2 limit sekaligus: rolling window 5 jam, sama weekly cap. Tiga kebiasaan di bawah ini yang paling sering ngebakar dua-duanya. Aku urutin dari yang paling ngefek.",
       ],
     },
@@ -4758,7 +4758,7 @@ invent emails, events, or numbers.`,
       heading: "Cara 1: mulai chat baru lebih sering (paling ngefek)",
       icon: "refresh",
       paragraphs: [
-        "Ini yang most orang ga tau. Setiap kali kamu kirim message di chat, Claude baca ULANG seluruh percakapan dari awal sampe message kamu yang baru. Bukan baca yang baru aja.",
+        "Ini yang kebanyakan orang ga tau. Setiap kali kamu kirim message di chat, Claude baca ULANG seluruh percakapan dari awal sampe message kamu yang baru. Bukan baca yang baru aja.",
         "Jadi makin panjang chat-nya, makin mahal tiap message-nya. Hitungan kasarnya kira-kira gini:",
       ],
       code: [
@@ -4778,7 +4778,7 @@ Message ke-100  ->   ~100x cost`,
     {
       paragraphs: [
         "Chat yang panjang itu silent assassin buat usage kamu. Kamu ngerasa cuma 5 message terakhir, padahal kamu bayar buat baca 100 message lama tiap turn.",
-        "Solusinya: mulai chat baru tiap kali kamu pindah ke task yang beda secara konteks. Tapi most orang takut mulai chat baru karena konteks lama ilang. Fix-nya satu — handoff doc.",
+        "Solusinya: mulai chat baru tiap kali kamu pindah ke task yang beda secara konteks. Tapi kebanyakan orang takut mulai chat baru karena konteks lama ilang. Fix-nya satu — handoff doc.",
         "Sebelum tutup chat yang udah panjang, paste prompt ini:",
       ],
       code: [
@@ -4825,7 +4825,7 @@ Bikin se-concise mungkin, max 300 kata.`,
       heading: "Cara 2: pake Projects buat apapun yang berulang",
       icon: "book",
       paragraphs: [
-        "Ini fitur yang aku kira premium tapi sebenernya udah ada di Claude Pro standard. Yang most orang ga sadar: file dan dokumen yang kamu taro di Project ga ngitung ke context window kamu.",
+        "Ini fitur yang aku kira premium tapi sebenernya udah ada di Claude Pro standard. Yang kebanyakan orang ga sadar: file dan dokumen yang kamu taro di Project ga ngitung ke context window kamu.",
         "Artinya kamu bisa upload reference docs 100 halaman ke Project, dan tiap chat di dalem Project itu otomatis punya access ke isinya, tanpa kamu bayar token buat baca ulang setiap kali.",
         "Cara setup-nya: buka Claude desktop atau web, klik sidebar kiri lalu + New Project, kasih nama (misal \"Mata Kuliah Statistik\" atau \"Konten Holly\"), klik + Add Files buat upload PDF/Word/.md/gambar, terus klik + New Chat di dalem Project. Tiap chat di situ punya akses ke semua file, tapi context window kamu tetep 0% di awal.",
       ],
@@ -4877,7 +4877,7 @@ Bikin se-concise mungkin, max 300 kata.`,
       heading: "Bonus: setting yang bantu hemat",
       icon: "zap",
       paragraphs: [
-        "Matiin extended thinking buat task simpel. Extended thinking bakar 5-10x token lebih banyak. Nyalain cuma pas kamu beneran butuh reasoning deep.",
+        "Matiin extended thinking buat task simpel. Extended thinking makan token jauh lebih banyak buat satu jawaban yang sama. Nyalain cuma pas kamu beneran butuh reasoning deep.",
         "Matiin web search kalo ga perlu. Tiap web search jadi extra context yang dimakan. Kalo task kamu purely text-based, matiin.",
         "Spread heavy work seharian. Kalo kamu slam semua kerjaan ke 1 session 2 jam, gampang kena 5-hour limit. Spread ke pagi/siang/malam, 5-hour limit jarang ketrigger.",
       ],
@@ -5303,12 +5303,12 @@ ATURAN
       ],
     },
     {
-      heading: "Kenapa most orang stuck sama Claude",
+      heading: "Kenapa kebanyakan orang stuck sama Claude",
       icon: "alert",
       paragraphs: [
-        "Most orang download Claude, tanya 1-2 pertanyaan, ngerasa 'yah biasa aja kayak ChatGPT', terus jarang dibuka lagi. Bukan karena Claude-nya jelek, tapi karena mereka pake default Claude yang ga tau apapun tentang mereka, dan setup foundation-nya ga pernah dibangun.",
-        "Hari 1 setelah download itu basically Claude treat kamu kayak stranger. Hari 30 setelah setup proper, Claude treat kamu kayak somebody yang dia kenal 2 tahun. Gap-nya itu yang most orang ga pernah jembatani.",
-        "Roadmap 5 hari ini yang aku wish ada waktu aku baru mulai. Tiap hari 15 sampe 30 menit, ga overwhelming.",
+        "Kebanyakan orang download Claude, tanya 1-2 pertanyaan, ngerasa 'yah biasa aja kayak ChatGPT', terus jarang dibuka lagi. Bukan karena Claude-nya jelek, tapi karena mereka pake default Claude yang ga tau apapun tentang mereka, dan setup foundation-nya ga pernah dibangun.",
+        "Hari pertama, kamu nanya dan Claude jawab buat orang umum. Dia ga tau kamu nulis buat siapa, project kamu yang mana yang udah mati, atau kata apa yang kamu benci. Jadi jawabannya ya rata-rata. Setelah folder dan dokumen konteks kamu jadi, pertanyaan yang sama dijawab pake nama project kamu, pake istilah kamu, dan dia ga nanya ulang hal yang udah pernah kamu bilang. Jarak antara dua itu bukan model yang beda, cuma setup yang belum dikerjain.",
+        "Roadmap 5 hari ini yang aku mau ada waktu aku baru mulai. Tiap hari 15 sampe 30 menit.",
       ],
     },
     {
@@ -5408,7 +5408,7 @@ CEO sejak umur 15.
       icon: "plug",
       paragraphs: [
         "Tujuan hari ini: kasih Claude akses ke app lain kamu.",
-        "MCP itu Model Context Protocol, basically protocol yang nge-connect Claude ke literally aplikasi apapun. Tanpa MCP, Claude cuma punya akses ke data dalam chat kamu. Dengan MCP, dia bisa baca Gmail kamu, Notion kamu, Slack kamu, sampe Stripe dashboard kamu.",
+        "MCP itu Model Context Protocol, protocol yang nyambungin Claude ke aplikasi lain. Tanpa MCP, Claude cuma punya akses ke data yang kamu paste di chat. Dengan MCP, dia bisa baca Gmail kamu, Notion kamu, Slack kamu, sampe Stripe dashboard kamu.",
         "Cara setup: di Claude desktop app, klik Settings terus pilih tab Connectors atau Integrations. Ada list official connector dari Anthropic. Mulai dari yang paling relevan sama kerjaan kamu.",
         "Saran beginner — connect maksimum 3 dulu: Gmail kalo kamu sering email, Google Drive kalo file kamu di sana, Slack kalo tim kamu pake Slack.",
         "Buat advanced user (Hari 4 versi extended), explore awesome-mcp-servers di GitHub yang punya 200+ connector termasuk Stripe, Linear, Notion, Postgres, dan banyak lainnya.",
@@ -5430,7 +5430,7 @@ CEO sejak umur 15.
       heading: "Copy paste prompt: hari 2 interview generator",
       icon: "shield",
       paragraphs: [
-        "Ini prompt yang paling impactful di seluruh roadmap. Paste ke chat Claude di hari 2, Claude bakal interview kamu dan generate About-Me.md plus AI-Style.md kamu otomatis.",
+        "Kalau kamu cuma mau ambil satu hal dari roadmap ini, ambil yang ini. Paste ke chat Claude di hari 2, dia bakal interview kamu dan nulisin About-Me.md plus AI-Style.md kamu.",
       ],
       code: [
         `Aku mau kamu jadi setup assistant aku buat hari kedua Claude roadmap.
@@ -5484,9 +5484,9 @@ selesai.`,
       icon: "alert",
       paragraphs: [
         "Jangan setup 10 folder di hari 1. 4 cukup. Folder berlebihan bikin kamu lupa file mana di folder mana.",
-        "Jangan skip hari 2. Tanpa About-Me + AI-Style, semua hari setelahnya jauh kurang impactful.",
+        "Jangan skip hari 2. Tanpa About-Me dan AI-Style, hari-hari setelahnya cuma nambah tombol, bukan nambah yang Claude tau soal kamu.",
         "Jangan connect 10 MCP di hari 4 sekaligus. Connect 3 dulu, biasain pake-nya, baru tambah.",
-        "Jangan paksain hari 5 kalo kamu non-coder. Hari 4 udah cukup powerful buat 90 persen use case.",
+        "Jangan paksain hari 5 kalo kamu ga ngoding. Sampe hari 4, yang kamu minta tiap hari udah kebanyakan kepegang.",
       ],
     },
   ],
@@ -5507,8 +5507,8 @@ selesai.`,
       heading: "Kenapa urutan resource itu penting",
       icon: "trending-up",
       paragraphs: [
-        "Most listicle resource Claude di TikTok urutin berdasarkan apa yang populer. Aku urutin berdasarkan apa yang langsung kepake di hari pertama kamu pake-nya. Ada perbedaan besar.",
-        "Resource bagus tapi butuh 3 minggu kamu pelajarin = useless kalo kamu cuma punya 1 jam minggu ini. Resource yang langsung kasih kamu template kerja dalam 5 menit = useful walaupun namanya ga seglamour MIT free course.",
+        "Listicle resource Claude di TikTok rata-rata diurutin dari yang paling populer. Aku urutin berdasarkan apa yang langsung kepake di hari pertama kamu pake-nya. Ada perbedaan besar.",
+        "Resource bagus yang butuh 3 minggu buat dipelajarin ga nolong kalo minggu ini kamu cuma punya 1 jam. Resource yang dalam 5 menit ngasih kamu template yang jalan, itu kepake, walaupun namanya ga seglamour MIT free course.",
         "5 resource di bawah ini aku urutin dari yang fastest ROI, bukan dari yang paling viral.",
       ],
     },
@@ -5539,7 +5539,7 @@ selesai.`,
       icon: "plug",
       paragraphs: [
         "Link: github.com/punkpeye/awesome-mcp-servers",
-        "Kenapa di nomor 3: MCP itu Model Context Protocol, protocol yang nge-connect Claude ke literally apapun. Repo ini punya 200 lebih server siap pakai. Notion, Linear, Stripe, Slack, Drive, sampe printer di rumah kamu, semua udah ada.",
+        "Kenapa di nomor 3: MCP itu Model Context Protocol, protocol yang nyambungin Claude ke aplikasi di luar chat. Repo ini punya 200 lebih server siap pakai. Notion, Linear, Stripe, Slack, Drive, sampe printer di rumah kamu, semua udah ada.",
         "Yang bisa kamu langsung pake (paling populer): Notion MCP (Claude baca dan tulis ke workspace Notion kamu), Stripe MCP (Claude akses revenue, customer, transaksi), Linear MCP (Claude baca dan bikin ticket), Postgres MCP (Claude query database kamu langsung), Filesystem MCP (Claude akses folder lokal kamu).",
         "Yang aku pake: aku connect Claude ke Stripe bisnis lewat MCP. Sekarang tiap pagi dia kasih revenue summary tanpa aku login dashboard Stripe sama sekali.",
         "Beda dari Anthropic connector official: connector official di claude.ai cuma cover ~10 apps populer. MCP cover 200+ termasuk niche tools dan setup custom.",
@@ -5550,19 +5550,19 @@ selesai.`,
       icon: "users",
       paragraphs: [
         "Link: github.com/hesreallyhim/awesome-claude-code-subagents",
-        "Kenapa di nomor 4: 100 lebih sub-agent yang community bikin gratis. Tiap sub-agent itu basically Claude yang udah di-training khusus buat task spesifik. Ga generic kayak default Claude, tapi laser-focused.",
+        "Kenapa di nomor 4: 100 lebih sub-agent yang dibikin community, gratis. Tiap sub-agent itu Claude yang udah dikasih instruksi khusus buat satu jenis task. Jadi kamu ga perlu jelasin dari nol tiap kali, dan dia ga ngelebar ke mana-mana.",
         "Yang bisa kamu langsung pake: cv-screener (review dan rank CV berdasarkan job desc), security-auditor (scan codebase kamu buat vulnerability), doc-writer (generate dokumentasi dari kode), refactor-pro (refactor large codebase secara aman), test-writer (generate unit test otomatis).",
         "Yang aku pake: cv-screener buat review 50 CV per minggu di Haru. Ranked output dengan skor 1-10 plus alasan. 4 menit total vs 6 jam manual.",
         "Caveat: karena community-built, kualitasnya bervariasi. Cek star count dan last-updated date sebelum install.",
       ],
     },
     {
-      heading: "5. docs.anthropic.com (paling underrated)",
+      heading: "5. docs.anthropic.com (yang paling jarang dibuka)",
       icon: "book",
       paragraphs: [
         "Link: docs.anthropic.com",
-        "Kenapa di nomor 5 tapi the most underrated: bukan course panjang yang harus kamu sit through. Ini reference cepet kalo kamu butuh tau parameter spesifik, pattern terbaru, atau best practice. Free, no signup, dan paling up-to-date dari semua resource lain.",
-        "Yang paling worth dibaca: Prompt Engineering page (kalo output kamu masih generic), Tool Use docs (kalo mau bikin Claude pake tools eksternal), MCP docs (kalo mau bikin integration kamu sendiri), Best Practices (antipattern yang most user ga sadar lagi lakuin), API Reference (kalo kamu beneran ngoding pake Claude API).",
+        "Kenapa di nomor 5: ini bukan course panjang yang harus kamu tontonin sampe habis. Ini tempat ngecek satu parameter atau satu pattern pas lagi butuh, terus tutup lagi. Gratis, ga usah daftar, dan paling cepet update dibanding resource lain di list ini.",
+        "Yang paling worth dibaca: Prompt Engineering page (kalo output kamu masih generic), Tool Use docs (kalo mau bikin Claude pake tools eksternal), MCP docs (kalo mau bikin integration kamu sendiri), Best Practices (kebiasaan yang bikin output jelek tanpa kamu sadar), API Reference (kalo kamu beneran ngoding pake Claude API).",
         "Yang aku pake: hampir tiap minggu aku cek docs buat parameter spesifik atau pattern terbaru. Jauh lebih reliable dari YouTube tutorial yang udah outdated 6 bulan.",
       ],
     },
@@ -5623,7 +5623,7 @@ Jujur aja kalo ada resource yang ga relevan buat aku.`,
         "Hari 3 (1 jam): browse anthropic-cookbook dan adapt 1 recipe buat use case kamu.",
         "Hari 4 (30 menit): install 1-2 skill dari Anthropic official library.",
         "Ongoing: bookmark docs.anthropic.com dan baca section yang relevan tiap kamu nemu pattern baru.",
-        "Total 3 jam dalam 4 hari, dan kamu udah punya Claude setup yang 10x lebih powerful dari default.",
+        "Total 3 jam dalam 4 hari. Habis itu Claude kamu udah bisa baca tool yang kamu pake tiap hari, bukan cuma chat kosong.",
       ],
     },
   ],
@@ -5645,7 +5645,7 @@ Jujur aja kalo ada resource yang ga relevan buat aku.`,
       icon: "alert",
       paragraphs: [
         "Aku ga ngitung berapa jam yang aku abis tiap minggu cuma buat ngatur calendar Haru. Bikin event, paste detail dari WhatsApp, copy lokasi, set reminder, undang attendee, ulang lagi minggu depan. Ribuan klik kecil yang individually ga kerasa tapi kalo dijumlahin makan 2 jam lebih per minggu.",
-        "Setelah aku connect Claude ke calendar dan setup 3 cara di bawah ini, 2 jam itu balik ke aku. Aku ga ngarang, aku timer-in literally.",
+        "Setelah aku connect Claude ke calendar dan setup 3 cara di bawah ini, jam-jam itu balik ke aku. Angkanya hitungan kasar aku sendiri, bukan hasil stopwatch, jadi anggep aja gambaran.",
       ],
     },
     {
@@ -5680,7 +5680,7 @@ Jujur aja kalo ada resource yang ga relevan buat aku.`,
       heading: "Cara 3: kasih link website (paling hack)",
       icon: "link",
       paragraphs: [
-        "Ini cara yang most underrated. Banyak event yang detail-nya ada di website tapi ga ada feed calendar yang bisa kamu subscribe. Contohnya website sekolah anak, kalender acara komunitas, atau jadwal konferensi.",
+        "Ini cara yang jarang kepikiran, padahal paling nolong. Banyak event yang detail-nya cuma ada di satu halaman web dan ga punya feed calendar yang bisa kamu subscribe. Contohnya website sekolah anak, kalender acara komunitas, atau jadwal konferensi.",
         "Cara pakenya: kirim link website-nya ke Claude app dengan instruksi: 'Tolong scrape semua event dari [URL website] dan tambahin ke calendar aku. Tag mereka pake kategori sekolah-anak.'",
         "Claude bakal buka website, baca semua event, dan populate calendar kamu sekaligus. Aku pake ini buat website sekolah temen aku dan 12 event masuk dalam 30 detik tanpa aku input satu-satu.",
       ],
@@ -5756,7 +5756,7 @@ Konfirmasi kamu ngerti aturan ini, baru aku kasih request pertama.`,
       heading: "Quick reality check",
       icon: "alert",
       paragraphs: [
-        "Kalo kamu cuma pake ChatGPT atau Claude buat tanya-jawab, kamu baru kenal 1 dari 5 level AI yang ada sekarang. Dan ga apa-apa, kebanyakan orang masih di situ. Tapi gap antara level 1 dan level 2 itu yang bikin beberapa founder dan student bisa 10x produktivitas mereka dalam 6 bulan terakhir.",
+        "Kalo kamu cuma pake ChatGPT atau Claude buat tanya-jawab, kamu baru kenal 1 dari 5 level AI yang ada sekarang. Dan ga apa-apa, kebanyakan orang masih di situ. Tapi jarak antara level 1 dan level 2 itu yang bikin satu orang bisa nyelesain kerjaan yang biasanya butuh dua tiga orang.",
         "Aku breakdown 5 level-nya satu per satu, plus aku kasih copy-paste prompt di akhir biar kamu bisa langsung level up dari Stage 1 ke Stage 2.",
       ],
     },
@@ -5811,7 +5811,7 @@ Konfirmasi kamu ngerti aturan ini, baru aku kasih request pertama.`,
       heading: "Realisticnya, kamu harus fokus ke mana?",
       icon: "check",
       paragraphs: [
-        "Realisticnya, Stage 1 ke Stage 2 itu jarak yang bisa kamu jembatani sekarang. Stage 3, 4, 5 itu masih research territory dan ga affect daily life kamu langsung. Tapi kalo kamu masih stuck di Stage 1, kamu basically pake AI dengan tangan diiket di belakang.",
+        "Realisticnya, Stage 1 ke Stage 2 itu jarak yang bisa kamu jembatani sekarang. Stage 3, 4, 5 itu masih research territory dan ga affect daily life kamu langsung. Tapi kalo kamu masih di Stage 1, tiap langkah kecil masih kamu yang ngetik satu-satu.",
         "Buat naik dari Stage 1 ke Stage 2, kamu ga harus pake tools baru. Kamu cuma harus ubah cara kamu ngeprompt. Stop nanya, mulai delegate.",
       ],
     },
@@ -5852,7 +5852,7 @@ Konfirmasi dulu kamu ngerti aturan ini, baru aku approve kamu mulai.`,
     {
       paragraphs: [
         "Cara pakenya: paste prompt di atas ke chat baru di Claude atau ChatGPT. Tunggu AI konfirmasi dia ngerti aturannya. Setelah konfirmasi, dia bakal kasih kamu list sub-task dulu. Kamu review, approve, atau adjust list-nya. Setelah approve, dia jalanin task-nya step by step.",
-        "Beda banget feel-nya dari pertanyaan biasa. Kamu basically jadiin Claude project manager, bukan answer machine.",
+        "Rasanya beda dari nanya biasa. Kamu ga lagi minta jawaban, kamu nyerahin satu kerjaan utuh dan dia yang mecah langkahnya.",
       ],
     },
     {
@@ -5861,7 +5861,7 @@ Konfirmasi dulu kamu ngerti aturan ini, baru aku approve kamu mulai.`,
       paragraphs: [
         "Stage 1 way (yang dulu aku lakuin): aku tanya 'tolong summarize legal contract ini.' Claude kasih summary. Aku tanya lagi 'apa yang concerning?' Claude list red flags. Aku tanya lagi 'tolong draft email negotiate.' Claude draft email. Total 3 prompt, 3 turn, masih harus manual.",
         "Stage 2 way (sekarang): aku paste prompt di atas plus task: 'review legal contract Haru ini, flag red flag, draft email negotiate, kasih aku 3 langkah follow up.' Claude kasih sub-task list, aku approve. Claude jalanin semuanya sekaligus, kasih aku output final. Total 1 prompt, 1 turn, hasil komplit.",
-        "Selisihnya ga cuma waktu, tapi mental load. Stage 2 thinking itu yang bikin kamu pake AI as leverage, bukan as crutch.",
+        "Bedanya bukan cuma waktu. Yang ilang itu beban mikir langkah berikutnya tiap kali satu jawaban selesai.",
       ],
     },
     {
@@ -5885,7 +5885,7 @@ Konfirmasi dulu kamu ngerti aturan ini, baru aku approve kamu mulai.`,
       heading: "Real talk soal CV",
       icon: "trending-up",
       paragraphs: [
-        "75 persen CV ke-reject sama ATS sebelum manusia pernah liat. ATS itu Applicant Tracking System, robot yang scan CV kamu dan decide apakah kamu lanjut ke tahap interview atau langsung dibuang. Jadi sebelum recruiter manusia ngeliat kamu, robot ini yang jadi gerbang pertama.",
+        "Di banyak perusahaan, CV kamu dibaca software dulu sebelum dibaca orang. Namanya ATS, Applicant Tracking System. Dia scan CV kamu, cocokin sama job desc, terus nentuin kamu masuk tumpukan yang dibuka atau yang ga pernah dibuka. Aku ga punya angka pasti berapa persen yang kesaring di situ, dan angka yang beredar di internet jarang ada sumbernya. Yang jelas, gerbang pertamanya bukan manusia.",
         "Aku belajar ini dari dua sisi. Sisi pertama waktu aku apply ke Tsinghua dan harus tweak CV aku berkali-kali biar lolos. Sisi kedua waktu aku rebuild careers page Haru dan review 200 lebih CV kandidat. Yang aku liat konsisten: kebanyakan orang nulis CV pake bahasa yang terlalu generic dan ga ada angka.",
         "4 prompt Claude di bawah ini yang aku pake buat fix masalah itu. Pake satu per satu di chat Claude kamu.",
       ],
@@ -6180,7 +6180,7 @@ sebenernya.`,
       icon: "sparkles",
       paragraphs: [
         "Buat skripsi dan research Haru, aku selalu paste prompt ini di awal. Buat brainstorm konten atau ngedraft caption, ga aku pake karena justru bikin output-nya terlalu kaku. Intinya, kamu yang tau konteksnya, jadi kamu yang decide kapan butuh filter dan kapan ga.",
-        "Yang penting kamu ga blindly trust AI cuma karena jawabannya sounds confident. Sebagus apapun AI, dia masih predicting, bukan knowing.",
+        "Jawaban yang kedengeran yakin dan jawaban yang bener itu dua hal beda. Kalau satu angka bakal kamu tulis di skripsi, cek sendiri sumbernya.",
       ],
     },
   ],
@@ -6188,14 +6188,14 @@ sebenernya.`,
     {
       paragraphs: [
         "Ini guide yang aku kirim buat kamu yang udah comment 'CLAUDE' di video.",
-        "Jadi kamu udah tau Claude itu ada 4 produk berbeda. Sekarang pertanyaannya, mulai dari mana dan gimana caranya? Aku breakdown satu per satu, mulai dari yang paling gampang sampe yang paling powerful.",
+        "Jadi kamu udah tau Claude itu ada 4 produk berbeda. Sekarang pertanyaannya, mulai dari mana dan gimana caranya? Aku breakdown satu per satu, mulai dari yang bisa kamu buka sekarang juga sampe yang butuh setup dulu.",
       ],
     },
     {
       heading: "1. Claude Chat",
       paragraphs: [
         "Ini titik awal kamu. Claude Chat itu versi Claude yang bisa diakses gratis lewat browser di claude.ai. Ga perlu install apapun, tinggal buka, daftar pakai email, dan langsung bisa dipake.",
-        "Setup (literally 2 menit): buka claude.ai → daftar pakai email atau Google account → pilih plan Free → mulai chat.",
+        "Setup (2 menit): buka claude.ai → daftar pakai email atau Google account → pilih plan Free → mulai chat.",
         "Buat apa aja: summarize artikel, jurnal, atau dokumen panjang; brainstorm ide konten, bisnis, atau essay; draft email atau caption yang kamu stuck nulisinnya; jelasin konsep yang kamu ga ngerti dari Google.",
         "Cara aku pake di Haru: legal docs yang dulu butuh 2 jam baca sendiri sekarang cuma 10 menit karena aku paste ke Claude dan minta dia rangkum poin-poin utamanya plus flag bagian yang perlu aku perhatiin.",
         "Tips buat pemula: jangan terlalu singkat waktu ngetik prompt. Kasih konteks. Contohnya jangan cuma 'summarize ini' tapi 'summarize ini dan highlight 3 poin yang paling penting buat founder yang lagi fundraising.'",
@@ -6221,7 +6221,7 @@ sebenernya.`,
     {
       heading: "3. Claude Code",
       paragraphs: [
-        "Ini buat kamu yang ngoding, tapi juga buat kamu yang ga ngoding sama sekali. Claude Code itu tools yang jalan di terminal dan bisa akses langsung ke codebase kamu. Dia bisa refactor kode, debug error, nulis test, dan handle Git workflow. Yang underrated, non-coder sekarang juga mulai pake ini buat hal-hal kayak bikin macro Excel atau automasi Notion.",
+        "Ini buat kamu yang ngoding, tapi juga buat kamu yang ga ngoding sama sekali. Claude Code itu tools yang jalan di terminal dan bisa akses langsung ke codebase kamu. Dia bisa refactor kode, debug error, nulis test, dan handle Git workflow. Yang jarang kesebut, orang yang ga ngoding juga mulai pake ini buat hal kayak bikin macro Excel atau automasi Notion.",
         "Setup buat non-coder: install Node.js di nodejs.org, buka Terminal (Mac) atau Command Prompt (Windows), ketik 'npm install -g @anthropic-ai/claude-code' terus enter, dan login dengan Claude account kamu. Kalau kamu udah ngoding, jalanin langsung dari folder project kamu dan dia bakal baca seluruh codebase-nya otomatis.",
         "Buat non-coder: minta dia bikin macro Excel buat automasi hal tertentu; bikin script sederhana buat rename file massal; setup automasi Notion atau Google Sheets tanpa coding manual.",
         "Buat yang ngoding: refactor kode lama yang messy; debug error yang udah bikin pusing berjam-jam; nulis unit test otomatis.",
@@ -6256,7 +6256,7 @@ sebenernya.`,
       heading: "Mulai dari Mana?",
       paragraphs: [
         "Kalau kamu baru pertama kali, urutannya simpel: Chat dulu. Kenali cara Claude mikir dan cara ngeprompt yang efektif. Kalau udah ngerasa terbiasa dan mau leverage lebih banyak, baru naik ke Cowork buat task otomasi. Code dan Design itu optional tergantung kebutuhan kamu, bukan wajib.",
-        "Yang paling penting, kamu ga harus pake semuanya. Aku sendiri masih pake Chat buat 80 persen kerjaan harian aku. Tiga produk lainnya itu power-up, bukan requirement.",
+        "Kamu ga harus pake semuanya. Aku sendiri masih pake Chat buat 80 persen kerjaan harian. Tiga sisanya aku buka kalau emang ada kerjaannya.",
       ],
     },
     {
@@ -6272,142 +6272,145 @@ sebenernya.`,
   "claude-memory": [
     {
       paragraphs: [
-        "Anthropic shipped memory across conversations and it changed my daily Claude workflow more than any feature this year. The short version: Claude can now remember preferences, ongoing projects, and context you've shared, without you re-explaining yourself every chat.",
-        "I have separate projects for HANZHI.ID, my videos, and my coursework. Memory means Claude knows my tone, the people on my team, and the boring constraints I would otherwise paste in every prompt.",
+        "Claude sekarang bisa inget percakapan lama. Jadi kamu ga perlu jelasin ulang kamu siapa tiap buka chat baru.",
+        "Aku punya project terpisah buat HANZHI.ID, video, sama kuliah. Yang kebantu dari memory itu justru hal-hal membosankan: tone tulisan aku, nama orang di tim, sama batasan yang dulu harus aku paste manual tiap prompt.",
       ],
     },
     {
-      heading: "How I actually use it",
+      heading: "Cara aku pakenya",
       paragraphs: [
-        "First, I let Claude save the things I tell it more than twice. If I'm correcting tone, citing a teammate, or pinning a constraint, that goes into memory. The rest stays in the conversation.",
-        "Second, I treat memory like a small CRM. Names, context, what I'm working on, what I dropped. I read it weekly and prune anything that's no longer true.",
+        "Aku biarin Claude nyimpen hal yang udah aku ulang lebih dari dua kali. Koreksi tone, nama orang di tim, batasan yang ga boleh dilanggar. Sisanya biar tinggal di chat itu aja.",
+        "Isinya aku perlakuin kayak catatan kecil, bukan gudang. Nama, project yang lagi jalan, project yang udah aku drop. Seminggu sekali aku baca lagi, yang udah ga bener aku hapus.",
       ],
     },
     {
-      heading: "What I'd avoid",
+      heading: "Yang aku hindarin",
       paragraphs: [
-        "Don't dump your whole life into memory on day one. Let it grow from real use. The signal-to-noise ratio matters more than coverage.",
+        "Jangan hari pertama langsung dump semua soal hidup kamu ke memory. Biarin isinya numpuk dari pemakaian beneran.",
+        "Memory yang isinya banyak hal setengah bener bikin jawabannya lebih meleset daripada memory kosong. Jadi ngehapus sama pentingnya sama nambah.",
       ],
     },
   ],
   "daily-prompts": [
     {
       paragraphs: [
-        "Most days I run five prompts before lunch. None of them are clever. They just compound.",
+        "Tiga prompt ini yang aku jalanin hampir tiap pagi sebelum makan siang. Ga ada yang pinter. Cuma numpuk aja tiap hari.",
       ],
     },
     {
-      heading: "1. The morning brain dump",
+      heading: "1. Brain dump pagi",
       paragraphs: [
-        "I paste every loose thought into Claude and ask it to cluster them by topic and tag urgency. Takes 30 seconds, saves an hour of context-switching.",
+        "Semua pikiran yang masih ngambang aku paste ke Claude, terus aku minta dia kelompokin per topik dan tandain mana yang mendesak. 30 detik, dan habis itu aku ga lompat-lompat topik seharian.",
       ],
     },
     {
-      heading: "2. The Mandarin drill",
+      heading: "2. Latihan Mandarin",
       paragraphs: [
-        "Five sentences in English, translate to Mandarin, then back-translate to check meaning shifted. HSK 5 grind has been faster this way than anki alone.",
+        "Lima kalimat bahasa Inggris, minta translate ke Mandarin, terus minta translate balik buat ngecek artinya geser apa engga. Buat HSK 5, ini lebih nempel dibanding Anki doang.",
       ],
     },
     {
-      heading: "3. The video hook stack",
+      heading: "3. Numpuk hook video",
       paragraphs: [
-        "Drop a topic. Ask for 20 hooks across four formats (POV, contrarian, list, story). Keep the two I'd actually film, throw the rest.",
+        "Kasih satu topik. Minta 20 hook dalam empat format: POV, contrarian, list, cerita. Yang aku simpen cuma dua yang beneran mau aku syuting. Sisanya buang.",
       ],
     },
   ],
   "anti-sycophancy-prompt": [
     {
       paragraphs: [
-        "If Claude is agreeing with everything you say, you're not getting real feedback. You're getting a mirror with extra steps.",
-        "This is the paragraph I paste into project instructions for anything where I want honest pushback:",
+        "Kalau Claude setuju sama semua yang kamu bilang, itu bukan feedback. Itu cermin yang pake langkah tambahan.",
+        "Ini paragraf yang aku paste ke project instructions kalau aku emang pengen dibantah:",
       ],
     },
     {
-      heading: "The prompt",
+      heading: "Prompt-nya",
       paragraphs: [
         "\"Push back hard on weak reasoning. If my argument has a hole, name it before agreeing. If I'm wrong on a fact, say so directly. If I ask for an opinion, give yours, not a balanced list. Brevity beats hedging. If I phrase something as a question and you suspect I want validation, give your actual read, not the read you think I want.\"",
       ],
     },
     {
-      heading: "Why it works",
+      heading: "Kenapa ini ngaruh",
       paragraphs: [
-        "It removes the social cost Claude assumes you want to pay. Most sycophancy is the model trying to be polite. Tell it politeness is not what you're optimizing for and it switches modes.",
+        "Default-nya Claude nganggep kamu pengen diajak sopan. Begitu kamu bilang sopan bukan yang kamu cari, dia berhenti ngebungkus bagian yang kamu ga mau denger.",
+        "Hasilnya emang ga enak dibaca. Ya itu gunanya.",
       ],
     },
   ],
   "study-with-ai-tsinghua": [
     {
       paragraphs: [
-        "Engineering at Tsinghua is dense. AI is the only reason I keep up without burning out. Here's the rule I follow: AI explains, I solve. Never the other way around.",
+        "Teknik di Tsinghua itu padat. AI yang bikin aku masih kekejar. Aturan aku cuma satu: AI yang jelasin, aku yang ngerjain. Jangan kebalik.",
       ],
     },
     {
-      heading: "Before the lecture",
+      heading: "Sebelum masuk kelas",
       paragraphs: [
-        "I read the chapter once, fast, then ask Claude to quiz me on the core ideas. Wrong answers tell me what to focus on in lecture.",
+        "Aku baca satu bab sekali, cepet aja, terus minta Claude kuis aku soal ide intinya. Yang aku jawab salah itu yang aku perhatiin pas dosennya ngajar.",
       ],
     },
     {
-      heading: "During problem sets",
+      heading: "Pas ngerjain soal",
       paragraphs: [
-        "If I'm stuck, I ask for a hint, never the answer. Specifically: 'what's the first concept I should re-check?' This keeps me thinking.",
+        "Kalau mentok, aku minta petunjuk, bukan jawaban. Persisnya aku nanya: konsep mana yang harus aku baca ulang duluan? Jadi yang mikir tetep aku.",
       ],
     },
     {
-      heading: "The trap to avoid",
+      heading: "Jebakan yang harus dihindarin",
       paragraphs: [
-        "Asking AI for full solutions on practice problems. You'll pass the homework and fail the exam. The point of homework is the struggle, not the answer.",
+        "Minta jawaban lengkap buat soal latihan. PR-nya lolos, ujiannya ambruk.",
+        "Gunanya soal latihan itu di bagian mentoknya, bukan di jawabannya.",
       ],
     },
   ],
   "short-form-video-faster": [
     {
       paragraphs: [
-        "Script-to-publish in under 2 hours, every time. The pipeline:",
+        "Dari naskah sampe publish di bawah 2 jam. Urutannya gini.",
       ],
     },
     {
-      heading: "Step 1: 10-minute script",
+      heading: "Step 1: naskah 10 menit",
       paragraphs: [
-        "Topic in, three drafts out. I pick the one that sounds most like me, edit for spoken rhythm, done.",
+        "Satu topik masuk, tiga draft keluar. Aku ambil yang paling kedengeran kayak aku ngomong, rapiin biar enak dibaca keras-keras, udah.",
       ],
     },
     {
-      heading: "Step 2: B-roll list",
+      heading: "Step 2: daftar b-roll",
       paragraphs: [
-        "Ask Claude to read my script and list every visual that should appear. I shoot from the list, no improvising.",
+        "Minta Claude baca naskahnya terus list semua visual yang harusnya muncul. Aku syuting ngikut list itu, ga improvisasi di lokasi.",
       ],
     },
     {
-      heading: "Step 3: The secret prompt",
+      heading: "Step 3: prompt yang paling nolong",
       paragraphs: [
-        "'Cut my script down by 30 percent without losing the hook or the closing line.' This is what makes the final piece feel tight instead of bloated.",
+        "\"Potong naskah aku 30 persen tanpa ngilangin hook sama kalimat penutupnya.\" Ini yang bikin versi finalnya padet, bukan ngalor-ngidul.",
       ],
     },
   ],
   "building-with-claude-code": [
     {
       paragraphs: [
-        "I'm a Mechanical Engineering student. I've shipped three production products this year using Claude Code as my co-pilot. Here's what changed.",
+        "Aku anak Teknik Mesin. Tahun ini aku rilis tiga produk yang beneran dipake orang, dikerjain bareng Claude Code. Ini yang berubah.",
       ],
     },
     {
-      heading: "What Claude Code actually does",
+      heading: "Claude Code itu ngapain aja",
       paragraphs: [
-        "It reads my repo, makes edits, runs commands, and writes commits. I describe what I want in plain English. It implements, tests, and explains.",
-        "The skill is in the asking, not in the typing. The clearer my spec, the better the result.",
+        "Dia baca repo aku, ngedit file, jalanin command, sama nulis commit. Aku jelasin maunya apa pake bahasa biasa. Dia yang implement, tes, terus jelasin lagi ke aku apa yang dia ubah.",
+        "Yang susah itu bukan ngetiknya, tapi nyusun permintaannya. Makin jelas aku nyebut maunya apa, makin dikit yang harus aku balikin.",
       ],
     },
     {
-      heading: "What I still do myself",
+      heading: "Yang tetep aku kerjain sendiri",
       paragraphs: [
-        "Architecture decisions. Tradeoffs. Anything where the wrong choice would cost real money or real users. I treat Claude Code like a fast intern, not a tech lead.",
+        "Keputusan arsitektur. Trade-off. Apapun yang kalau salah pilih bakal makan duit beneran atau kena ke user beneran. Claude Code aku pake kayak anak magang yang cepet, bukan kayak tech lead.",
       ],
     },
     {
-      heading: "What's next",
+      heading: "Habis ini apa",
       paragraphs: [
-        "Probably more agentic stuff. Less typing. More reviewing. We're early, but the shape of the future is clear.",
+        "Yang kerasa sekarang cuma satu: porsi ngetik aku makin dikit, porsi ngereview makin banyak. Sisanya aku belum tau.",
       ],
     },
   ],
