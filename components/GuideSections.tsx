@@ -14,7 +14,7 @@ export function GuideSections({ body }: { body: Section[] }) {
           {section.heading && (
             <div className="flex items-center gap-3">
               {section.icon && (
-                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-cream text-jacarta">
+                <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-white text-jacarta">
                   <GuideIconSvg name={section.icon} size={18} />
                 </span>
               )}
@@ -54,7 +54,7 @@ export function GuideSections({ body }: { body: Section[] }) {
                     src={img.src}
                     alt={img.alt}
                     loading="lazy"
-                    className="w-full h-auto rounded-lg border border-line bg-cream"
+                    className="w-full h-auto rounded-lg border border-line bg-white"
                   />
                   {img.caption && (
                     <figcaption className="mt-3 font-serif italic text-sm text-black-coffee/60 text-center">

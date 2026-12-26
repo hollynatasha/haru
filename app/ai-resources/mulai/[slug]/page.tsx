@@ -2,7 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { LESSONS, lessonToText } from "@/lib/lessons";
 import { GUIDES } from "@/lib/content";
-import { GuideSections } from "@/components/GuideSections";
+import { LessonBody } from "@/components/LessonBody";
 import { LessonCopy } from "@/components/LessonChrome";
 
 export function generateStaticParams() {
@@ -76,10 +76,10 @@ export default async function LessonPage({
 
       <article className="px-6 pb-24">
         <div className="mx-auto max-w-2xl">
-          <GuideSections body={lesson.body} />
+          <LessonBody body={lesson.body} />
 
           {lesson.next && lesson.next.length > 0 && (
-            <div className="mt-16 rounded-xl border border-line bg-cream/70 p-6 sm:p-8">
+            <div className="mt-16 rounded-xl border border-line bg-white p-6 sm:p-8">
               <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-jacarta">
                 kalau mau lebih dalam
               </p>
@@ -109,7 +109,7 @@ export default async function LessonPage({
 
       {/* Peek: the next chapter shows through under the page, with a pill
           naming it. Forward-only, the way a deck of cards is read. */}
-      <div className="bg-[#eceae4] px-6 pb-14">
+      <div className="bg-[#f1f1f0] px-6 pb-14">
         <div className="relative mx-auto max-w-2xl">
           <Link
             href={next ? `/ai-resources/mulai/${next.slug}` : "/ai-resources"}

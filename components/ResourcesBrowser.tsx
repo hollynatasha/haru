@@ -29,10 +29,14 @@ function SectionLabel({ eyebrow, title }: { eyebrow: string; title: string }) {
   );
 }
 
-/** Full-bleed colour band, so the three sections read as separate shelves. */
-function Band({ bg, children }: { bg: string; children: React.ReactNode }) {
+/** Shelf separator. White throughout, so a hairline does the dividing. */
+function Band({ children, first }: { children: React.ReactNode; first?: boolean }) {
   return (
-    <section className={`-mx-6 px-6 py-16 sm:py-20 ${bg}`}>
+    <section
+      className={`-mx-6 bg-white px-6 pb-16 sm:pb-20 ${
+        first ? "pt-4" : "mt-4 border-t border-line pt-16 sm:pt-20"
+      }`}
+    >
       <div className="mx-auto max-w-6xl">{children}</div>
     </section>
   );
@@ -105,7 +109,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
 
   return (
     <>
-      <div className="sticky top-0 z-30 -mx-6 mb-14 border-y border-line bg-cream-deep/85 px-6 py-4 backdrop-blur-md">
+      <div className="sticky top-0 z-30 -mx-6 mb-14 border-y border-line bg-white/90 px-6 py-4 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <label className="relative flex shrink-0 items-center">
             <svg
@@ -223,11 +227,11 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.18 }}
             >
-              <Band bg="bg-cream-deep bg-grain">
+              <Band first>
                 <LessonPath />
               </Band>
 
-              <Band bg="bg-cream bg-grain">
+              <Band>
                 <SectionLabel
                   eyebrow="lanjutannya"
                   title="Tiga panduan buat yang baru"
@@ -244,7 +248,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
                 </div>
               </Band>
 
-              <Band bg="bg-cream-deep bg-grain">
+              <Band>
                 <SectionLabel eyebrow="terbaru" title="Yang baru ditulis" />
                 <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {latest.map((g, i) => (
@@ -257,7 +261,7 @@ export function ResourcesBrowser({ guides }: { guides: BrowserGuide[] }) {
                 </div>
               </Band>
 
-              <Band bg="bg-[#ece4f8] bg-grain">
+              <Band>
                 <SectionLabel
                   eyebrow={`arsip · ${rest.length} panduan`}
                   title="Semua sisanya"

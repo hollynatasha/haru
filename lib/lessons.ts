@@ -7,6 +7,11 @@
  */
 import type { Section } from "./guide-content";
 
+export type LessonSection = Section & {
+  /** Key into LESSON_FIGURES, rendered after this section's paragraphs. */
+  figure?: string;
+};
+
 export type Lesson = {
   slug: string;
   /** Displayed as "01", "02"… and used for prev/next order. */
@@ -15,7 +20,7 @@ export type Lesson = {
   /** One line under the title in the list. */
   blurb: string;
   readMinutes: number;
-  body: Section[];
+  body: LessonSection[];
   /** Guide slugs that go deeper on this chapter. */
   next?: { slug: string; label: string }[];
 };
@@ -33,6 +38,7 @@ export const LESSONS: Lesson[] = [
           "Sebelum belajar nyuruh, enak kalau tau dulu kamu lagi ngomong sama apa.",
           "Yang kamu ketik itu masuk ke model. Model ini ditraining dari teks yang banyak banget, dan kerjaannya satu: nebak kata berikutnya yang paling masuk akal. Itu doang. Dia nggak nyari di Google, nggak buka file kamu, nggak inget obrolan kemarin, kecuali emang dikasih akses.",
         ],
+        figure: "next-word",
       },
       {
         heading: "Tiga kata yang sering ketuker",
@@ -43,6 +49,7 @@ export const LESSONS: Lesson[] = [
           "Agent itu model yang dikasih tangan: boleh buka browser, jalanin kode, ngedit file. Dia ngerjain langkah-langkah di tengah, bukan cuma ngasih jawaban.",
           "Bedanya bukan pinter atau nggak. Bedanya siapa yang ngerjain langkah tengahnya.",
         ],
+        figure: "ladder",
       },
       {
         heading: "Yang dia nggak bisa",
@@ -71,6 +78,7 @@ export const LESSONS: Lesson[] = [
           "Kebanyakan jawaban jelek bukan karena model-nya bodo. Karena pertanyaannya bisa dijawab seratus cara dan dia milih salah satu.",
           "\"Bikinin caption\" itu bisa jadi apa aja. \"Bikinin tiga caption buat reels masak, maksimal 15 kata, nada santai, jangan pakai emoji\" cuma bisa jadi satu hal.",
         ],
+        figure: "vague-vs-sharp",
       },
       {
         heading: "Empat hal yang bikin beda",
@@ -126,6 +134,7 @@ export const LESSONS: Lesson[] = [
           "Upload sepuluh PDF terus nanya satu hal kecil itu malah bikin jawabannya ngawur, dan mahal.",
           "Kasih yang kepake aja. Kalau cuma butuh bab tiga, kasih bab tiga.",
         ],
+        figure: "context-desk",
       },
     ],
     next: [
@@ -145,6 +154,7 @@ export const LESSONS: Lesson[] = [
           "Bagian yang bisa bikin kamu malu di depan dosen atau klien.",
           "Model nggak punya rasa ragu. Nama paper, angka statistik, pasal undang-undang, nama orang, semuanya keluar dengan nada yang sama yakinnya, mau itu bener atau ngarang.",
         ],
+        figure: "spot-the-fake",
       },
       {
         heading: "Yang wajib dicek",
@@ -182,6 +192,7 @@ export const LESSONS: Lesson[] = [
           "Orang sering nulis satu prompt raksasa, nunggu, terus kecewa sama hasilnya.",
           "Yang lebih enak: potong jadi tahap, dan periksa tiap tahap. Kalau arahnya udah melenceng di tahap satu, kamu nggak buang waktu di tahap lima.",
         ],
+        figure: "one-shot-vs-steps",
       },
       {
         heading: "Suruh berhenti",
@@ -226,6 +237,7 @@ export const LESSONS: Lesson[] = [
           "Simpen jadi project atau skill, lengkap sama bahannya, biar nggak usah brief dari nol tiap kali.",
           "Jadwalin, kalau emang rutin. Brief pagi, rekap mingguan, hal-hal yang tiap kali isinya sama cuma datanya ganti.",
         ],
+        figure: "worth-saving",
       },
       {
         heading: "Satu aturan",

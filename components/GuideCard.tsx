@@ -40,7 +40,7 @@ export function GuideCard({
         <div
           /* 16:9 matches the source infographics, so covers are not cropped
              into their own headings. */
-          className="relative aspect-[16/9] overflow-hidden bg-cream"
+          className="relative aspect-[16/9] overflow-hidden bg-white"
         >
           {cover && (
             /* eslint-disable-next-line @next/next/no-img-element */

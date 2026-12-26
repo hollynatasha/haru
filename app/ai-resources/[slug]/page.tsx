@@ -44,7 +44,7 @@ export default async function GuidePage({
 
   return (
     <>
-      <section className="bg-cream px-6 pt-10 pb-14 sm:pt-12 sm:pb-20">
+      <section className="bg-white px-6 pt-10 pb-14 sm:pt-12 sm:pb-20">
         <div className="mx-auto max-w-3xl">
           <BackToHome variant="light" />
 
