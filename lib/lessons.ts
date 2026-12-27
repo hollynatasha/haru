@@ -11,6 +11,8 @@ import type { LessonIconName } from "@/components/LessonIcon";
 export type LessonSection = Section & {
   /** Key into LESSON_FIGURES, rendered after this section's paragraphs. */
   figure?: string;
+  /** Numbered setup actions, one concrete step each. */
+  steps?: string[];
 };
 
 /** Chapter groups, in the order they appear on the index. */

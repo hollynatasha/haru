@@ -49,7 +49,7 @@ export default function WorkWithMePage() {
 
   return (
     <>
-      <section className="relative bg-cream bg-wash px-6 pt-10 pb-16 sm:pt-12 sm:pb-20">
+      <section className="relative bg-white px-6 pt-10 pb-16 sm:pt-12 sm:pb-20">
         <div className="mx-auto max-w-5xl">
           <BackToHome variant="light" />
 
@@ -102,7 +102,7 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-cream-deep bg-grain px-6 py-20 sm:py-28">
+      <section className="bg-white border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-5xl">
           <div className="flex items-baseline justify-between gap-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
@@ -143,7 +143,7 @@ export default function WorkWithMePage() {
                 </div>
               ))}
             </div>
-            <div className="border-t border-line grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line bg-cream/50">
+            <div className="border-t border-line grid sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line bg-[#fbfaf8]">
               {BRAND_KIT.topStats.map((s) => (
                 <div
                   key={s.label}
@@ -163,7 +163,7 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-cream bg-grain px-6 py-20 sm:py-28">
+      <section className="bg-[#fbfaf8] border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-5xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
             audience
@@ -243,7 +243,7 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-cream-deep bg-grain px-6 py-20 sm:py-28">
+      <section className="bg-white border-t border-line px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-6xl">
           <VideoPortfolio videos={BRAND_KIT.videoPortfolio} />
         </div>
@@ -283,7 +283,7 @@ export default function WorkWithMePage() {
 
       <section
         id="speaker"
-        className="scroll-mt-12 bg-cream px-6 py-20 sm:py-28 border-t border-line/60"
+        className="scroll-mt-12 bg-[#fbfaf8] px-6 py-20 sm:py-28 border-t border-line"
       >
         <div className="mx-auto max-w-5xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
@@ -353,7 +353,7 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-cream-deep bg-grain px-6 py-24 sm:py-32">
+      <section className="bg-white border-t border-line px-6 py-24 sm:py-32">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
             collaborate

@@ -2,6 +2,7 @@
 
 import type { LessonSection } from "@/lib/lessons";
 import { LESSON_FIGURES } from "./LessonFigures";
+import { PromptBlock } from "./PromptBlock";
 
 /**
  * Lesson prose. Deliberately plainer than the guide renderer: no icons beside
@@ -32,6 +33,30 @@ export function LessonBody({ body }: { body: LessonSection[] }) {
                 </p>
               ))}
             </div>
+            {section.steps && section.steps.length > 0 && (
+              <ol className="mt-6 space-y-3 border-l border-line pl-5">
+                {section.steps.map((step, k) => (
+                  <li key={k} className="relative">
+                    <span className="absolute -left-[26px] top-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-jacarta font-mono text-[9px] font-semibold text-cream">
+                      {k + 1}
+                    </span>
+                    <p className="text-[1.0625rem] leading-[1.75] text-black-coffee/75">
+                      {step}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {section.prompts && section.prompts.length > 0 && (
+              <div className="mt-7 space-y-6">
+                {section.prompts.map((prompt, k) => (
+                  <PromptBlock
+                    key={k}
+                    prompt={{ ...prompt, copyLabel: "Salin", copiedLabel: "Tersalin" }}
+                  />
+                ))}
+              </div>
+            )}
             {Figure && <Figure />}
           </section>
         );

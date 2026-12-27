@@ -162,7 +162,7 @@ const MARQUEE_ITEMS = [
 
 function Marquee() {
   return (
-    <div className="overflow-hidden border-y border-jacarta/15 bg-cream-deep mt-12">
+    <div className="overflow-hidden border-y border-jacarta/15 bg-white mt-12">
       <motion.div
         className="flex whitespace-nowrap py-3"
         animate={{ x: ["0%", "-50%"] }}
@@ -188,7 +188,7 @@ export function AboutNotepad() {
   return (
     <section
       ref={sectionRef}
-      className="relative bg-cream py-24 sm:py-32 px-6 overflow-hidden"
+      className="relative bg-[#fbfaf8] py-24 sm:py-32 px-6 overflow-hidden"
     >
       <SparkleTrail containerRef={sectionRef} />
 

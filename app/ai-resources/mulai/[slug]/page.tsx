@@ -114,7 +114,7 @@ export default async function LessonPage({
 
       {/* Peek: the next chapter shows through under the page, with a pill
           naming it. Forward-only, the way a deck of cards is read. */}
-      <div className="bg-[#f1f1f0] px-6 pb-14">
+      <div className="bg-[#f3f2ef] px-6 pb-14">
         <div className="relative mx-auto max-w-2xl">
           <Link
             href={next ? `/ai-resources/mulai/${next.slug}` : "/ai-resources"}

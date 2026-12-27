@@ -42,7 +42,7 @@ function VentureMark({ venture }: { venture: Venture }) {
 
 export function BusinessShowcase() {
   return (
-    <section className="bg-cream py-24 sm:py-28 px-6">
+    <section className="bg-white border-t border-line py-24 sm:py-28 px-6">
       <div className="mx-auto max-w-6xl">
         <p className="text-center text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
           projects

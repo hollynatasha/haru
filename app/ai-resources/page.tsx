@@ -26,14 +26,15 @@ export default function AiResourcesPage() {
 
           <div className="mt-20 sm:mt-28 text-center">
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
-              resources
+              gratis, bahasa indonesia
             </p>
-            <h1 className="mt-6 font-display uppercase tracking-[-0.04em] text-black-coffee leading-[0.88] text-[4.5rem] sm:text-[8rem] lg:text-[10rem]">
-              RESOURCES
+            <h1 className="mt-6 font-display uppercase tracking-[-0.04em] text-black-coffee leading-[0.86] text-[3.5rem] sm:text-[6.5rem] lg:text-[8.5rem]">
+              AI ERA 101
+              <span className="block text-jacarta">with HOLLY</span>
             </h1>
-            <p className="mt-8 max-w-xl mx-auto font-serif italic text-base sm:text-lg text-black-coffee/70">
-              {guides.length} panduan, prompt, dan workflow dari video-videoku.
-              Gratis semua.
+            <p className="mt-8 max-w-xl mx-auto font-serif italic text-base sm:text-lg text-black-coffee/65">
+              Sepuluh bab buat yang baru mulai, plus {guides.length} panduan dari
+              video-videoku.
             </p>
           </div>
         </div>

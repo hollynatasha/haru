@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #f4efe5;
-  --color-cream-deep: #ebe5d4;
-  --color-line: #d8d1c2;
+  --color-cream: #fbfaf8;
+  --color-cream-deep: #f3f2ef;
+  --color-line: #e5e3dd;
   --color-jacarta: #3f2a52;
   --color-jacarta-soft: #6f5688;
   --color-black-coffee: #2a2024;

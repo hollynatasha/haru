@@ -4,7 +4,7 @@ import { ContactIcons } from "./Icons";
 
 export function Footer() {
   return (
-    <footer className="bg-cream border-t border-line">
+    <footer className="bg-[#fbfaf8] border-t border-line">
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-12 md:grid-cols-3">
           <div>
