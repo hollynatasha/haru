@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
+
+import { BUILT_FIGURES } from "./figures/configs";
 
 /**
  * Small interactive figures for the chapters. Each one explains a single idea
@@ -11,10 +13,15 @@ import { useEffect, useRef, useState } from "react";
  */
 
 function useReducedMotion() {
-  const [reduced, setReduced] = useState(false);
+  // Lazy initialiser rather than a setState in the effect: the first value is
+  // known synchronously on the client, and the effect only tracks changes.
+  const [reduced, setReduced] = useState(() =>
+    typeof window === "undefined"
+      ? false
+      : window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReduced(mq.matches);
     const on = () => setReduced(mq.matches);
     mq.addEventListener("change", on);
     return () => mq.removeEventListener("change", on);
@@ -646,6 +653,7 @@ export function WorthSaving() {
 }
 
 export const LESSON_FIGURES: Record<string, React.ComponentType> = {
+  // Hand-built, kept because the chapters still reference them.
   "next-word": NextWord,
   ladder: Ladder,
   "vague-vs-sharp": VagueVsSharp,
@@ -653,4 +661,6 @@ export const LESSON_FIGURES: Record<string, React.ComponentType> = {
   "spot-the-fake": SpotTheFake,
   "one-shot-vs-steps": OneShotVsSteps,
   "worth-saving": WorthSaving,
+  // Data-configured over the seven primitives.
+  ...BUILT_FIGURES,
 };
