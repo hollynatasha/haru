@@ -74,7 +74,7 @@ function SectionHeading({ id, step, children }: { id: string; step: string; chil
 /** Numbered permission list, one per platform. */
 function Platform({ name, items }: { name: string; items: React.ReactNode[] }) {
   return (
-    <div className="rounded-xl border border-line bg-cream/60 p-5 sm:p-6">
+    <div className="rounded-xl border border-line bg-[#fbfaf8] p-5 sm:p-6">
       <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-jacarta">
         {name}
       </p>
@@ -95,7 +95,7 @@ function Platform({ name, items }: { name: string; items: React.ReactNode[] }) {
 export default function SkydivePage() {
   return (
     <>
-      <section className="bg-cream px-6 pt-10 pb-12 sm:pt-12 sm:pb-16">
+      <section className="bg-white px-6 pt-10 pb-12 sm:pt-12 sm:pb-16">
         <div className="mx-auto max-w-3xl">
           <BackToHome variant="light" />
 
@@ -137,7 +137,7 @@ export default function SkydivePage() {
 
       <nav
         aria-label="Daftar langkah"
-        className="bg-cream border-y border-line px-6"
+        className="bg-white border-y border-line px-6"
       >
         <div className="mx-auto flex max-w-3xl gap-5 overflow-x-auto py-4 sm:justify-between sm:gap-3">
           {STEPS.map((s) => (
@@ -298,14 +298,14 @@ export default function SkydivePage() {
                 src="/blog/skydive/izin-mobile.png"
                 alt="Diagram tiga izin Skydive: lihat layar, klik dan ketik, mikrofon opsional."
                 loading="lazy"
-                className="w-full h-auto rounded-lg border border-line bg-cream sm:hidden"
+                className="w-full h-auto rounded-lg border border-line bg-white sm:hidden"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/blog/skydive/izin.png"
                 alt="Diagram tiga izin Skydive: lihat layar, klik dan ketik, mikrofon opsional."
                 loading="lazy"
-                className="hidden w-full h-auto rounded-lg border border-line bg-cream sm:block"
+                className="hidden w-full h-auto rounded-lg border border-line bg-white sm:block"
               />
               <figcaption className="mt-3 font-serif italic text-sm text-black-coffee/60 text-center">
                 Dua izin pertama wajib. Mikrofon cuma kalau kamu mau ngomong.
@@ -352,14 +352,14 @@ export default function SkydivePage() {
                 src="/blog/skydive/alur-mobile.png"
                 alt="Alur Skydive dari portal kelas, PDF tugas, pembahasan soal, tiga slide Canva, sampai CapCut opsional."
                 loading="lazy"
-                className="w-full h-auto rounded-lg border border-line bg-cream sm:hidden"
+                className="w-full h-auto rounded-lg border border-line bg-white sm:hidden"
               />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/blog/skydive/alur.png"
                 alt="Alur Skydive dari portal kelas, PDF tugas, pembahasan soal, tiga slide Canva, sampai CapCut opsional."
                 loading="lazy"
-                className="hidden w-full h-auto rounded-lg border border-line bg-cream sm:block"
+                className="hidden w-full h-auto rounded-lg border border-line bg-white sm:block"
               />
               <figcaption className="mt-3 font-serif italic text-sm text-black-coffee/60 text-center">
                 Satu alur, empat perhentian. Skydive berhenti di tiap garis

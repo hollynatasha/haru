@@ -463,7 +463,7 @@ export const LESSONS: Lesson[] = [
           "Modelnya ga punya ingatan kayak kamu punya. Dia cuma punya satu meja kerja, dan tiap kali kamu pencet kirim, semua yang mau dia pakai harus muat di meja itu barengan: prompt kamu, file yang kamu upload, seluruh riwayat chat, plus beberapa hal yang kamu ga pernah liat.",
           "Nama resminya context window. Aku bilang meja aja, biar kebayang.",
         ],
-        figure: "context-desk",
+        figure: "meja-disusun-ulang",
       },
       {
         heading: "Ukuran mejanya dihitung pakai token",
@@ -484,6 +484,7 @@ export const LESSONS: Lesson[] = [
           "Memory nambah lagi di atasnya, termasuk hal yang kamu udah lupa pernah bilang. Instruksi project kebaca ulang tiap kamu buka chat baru di dalam project itu, tiap chat, bukan sekali di awal. Baru habis itu file yang kamu upload, semua message sebelumnya, dan terakhir pertanyaan kamu yang sekarang, biasanya lapisan paling tipis di meja.",
           "Jadi pas kamu ngerasa \"aku cuma nanya satu hal kecil kok\", mejanya bisa udah kepake separuh sebelum pertanyaan kamu naik ke atasnya.",
         ],
+        figure: "lapisan-meja",
       },
       {
         heading: "Paste apa upload?",
@@ -524,6 +525,7 @@ export const LESSONS: Lesson[] = [
           "Paling parah kalau satu chat kamu pakai buat empat urusan beda sejak tiga hari lalu. Separuh mejanya isinya hal yang udah kelar.",
           "Jadi begitu urusannya ganti, mulai di chat baru. Soalnya urusan lama masih ikut kebaca tiap kali kamu ngetik.",
         ],
+        figure: "message-ke-berapa",
       },
       {
         heading: "Rasanya kayak apa pas mejanya penuh",
@@ -643,6 +645,7 @@ export const LESSONS: Lesson[] = [
           "Makanya buka listnya sekali-sekali. Di Claude: Settings, Your Claude, terus Open di sebelah Claude's memory. Tiap topik bisa kamu buka, edit pakai ikon pensil, atau hapus. Di ChatGPT: Settings, Personalization, Memory. Dua-duanya juga nerima kalau kamu bilang langsung di chat, hal ini tolong dilupain.",
           "Dan memory juga duduk di meja yang sama, jadi tiap baris yang udah ga bener di situ makan tempat sambil nyesatin.",
         ],
+        figure: "memory-vs-project",
       },
       {
         heading: "Kalau abis semua ini masih ngaco",
@@ -717,7 +720,7 @@ export const LESSONS: Lesson[] = [
           "Kalau kamu berhasil nebak mana yang ngarang, biasanya karena kamu kebetulan tau topiknya. Di topik yang kamu ga ngerti, pegangan itu ga ada.",
           "Makanya sisa bab ini isinya cara ngecek.",
         ],
-        figure: "spot-the-fake",
+        figure: "tebakan-kamu-dari-mana",
       },
       {
         heading: "Lampirin bahannya, suruh dia nunjuk",
@@ -936,6 +939,7 @@ export const LESSONS: Lesson[] = [
           "Pertahanan kamu sekarang cuma dua lapis tipis: batas folder, sama satu kalimat di prompt yang bilang instruksi cuma dateng dari kamu. Aku nggak mau ngomong kayak itu udah beres, karena belum.",
           "Kalimat itu ada di baris pertama prompt bertahap di bawah.",
         ],
+        figure: "injeksi-sortir",
       },
       {
         heading: "Nentuin dia berhenti di mana",
@@ -973,6 +977,7 @@ export const LESSONS: Lesson[] = [
           "Jangan nempel password ke chat. Teks itu masuk ke context, context kekirim ke server, dan log percakapan itu ada.",
           "Kalau ada tutorial yang nyuruh kamu nempel password biar agent-nya lancar, tutup aja tutorialnya.",
         ],
+        figure: "tembok-login",
       },
       {
         heading: "Satu kalimat, tiga bacaan",
@@ -1035,6 +1040,7 @@ export const LESSONS: Lesson[] = [
           "Dan percobaan yang gagal harganya sama kayak yang berhasil. Dia nyoba tiga cara buat baca satu file, dua gagal, satu jadi. Kamu bayar tiganya.",
           "Di Claude Code ada /cost buat ngeliat pemakaian sesi. Buka sekali habis sesi panjang. Kalau ragu, potong kerjaannya.",
         ],
+        figure: "ongkos-sesi",
       },
       {
         heading: "Kerjaan pertama: rapihin satu folder",
@@ -1334,7 +1340,7 @@ export const LESSONS: Lesson[] = [
           "Kalau dikasih kisi-kisi, tempel juga.",
           "Foto papan tulis boleh. Di ChatGPT, Claude, sama Gemini, foto bisa langsung dilampirin di kolom chat. Angka tulisan tangan sering salah baca, jadi angkanya kamu betulin dulu sebelum dipake.",
         ],
-        figure: "context-desk",
+        figure: "berapa-bab-ditempel",
       },
       {
         heading: "Kalau kuisnya kegampangan",
@@ -1382,7 +1388,7 @@ export const LESSONS: Lesson[] = [
           "Ngeceknya ga usah ribet. Kasih satu soal yang kamu udah tau jawabannya, terus liat dia nyampe ke angka yang sama atau ga. Kalau meleset di situ, halaman latihan bikinan dia juga ga bisa kamu telen mentah-mentah.",
           "Buat sitasi, aturannya satu baris. Kamu belum buka halamannya? Berarti belum ada.",
         ],
-        figure: "spot-the-fake",
+        figure: "salah-yang-mulus",
       },
       {
         heading: "Satu file HTML yang kebuka offline",
