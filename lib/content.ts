@@ -440,12 +440,20 @@ export const SPEAKING = {
 
 export const BRAND_KIT = {
   statsDate: "May 2026",
+  /** Shown beside every figure so nobody has to guess the denominator. */
+  statsWindow: "Instagram professional dashboard, 30 days",
 
   hero: {
     label: "for brands",
     title: "Let's work together.",
     intro:
-      "I'm Holly, a Tsinghua mech eng student making short-form video about AI, tech, self-development, and student life from Beijing. If your brand fits the audience, I'd love to talk.",
+      "I'm Holly. I make short-form video about AI tools, tech, and student life. 80.6 percent of the people it reaches are in Indonesia, 65 percent of them are 25 or older, and 85 percent of my reach comes from accounts that don't follow me. I'm Indonesian, based in Beijing while I study mechanical engineering at Tsinghua, so China-market filming is on the table too.",
+    /** The three facts that decide whether a brand keeps reading. */
+    proof: [
+      { value: "80.6%", label: "audience in Indonesia" },
+      { value: "65.3%", label: "audience aged 25+" },
+      { value: "85%", label: "reach from non-followers" },
+    ],
   },
 
   workedWith: [
@@ -495,9 +503,11 @@ export const BRAND_KIT = {
   ],
 
   funnel: {
-    banner: "HIGH CONVERSION RATE.",
-    headline: "Saves and shares > follower count.",
-    body: "I optimize for content that gets passed around, not just liked. The interaction numbers below are what actually move product for sponsors, because they signal real intent and word-of-mouth reach.",
+    // Not "HIGH CONVERSION RATE": there is no conversion figure on this page,
+    // and that is the one word a performance marketer scans for.
+    banner: "85% DON'T FOLLOW ME.",
+    headline: "What you're buying is distribution, not a follower list.",
+    body: "487,190 accounts reached, and about 414,000 of them don't follow me. That reach is roughly 15 times my follower count. Interaction rate is 72,975 divided by 487,190 reached, so 15.0 percent. Engaged-account rate is 62,578 divided by 487,190, so 12.8 percent. I divide by reach, not by followers, because dividing by 33,000 followers would give 221 percent, which is not a real engagement rate.",
   },
 
   funnelStats: [
@@ -523,6 +533,10 @@ export const BRAND_KIT = {
     { value: "1.59M", label: "Views" },
     { value: "85%", label: "Reach from non-followers" },
   ],
+
+  /** Said out loud, because the chart alone never makes the argument. */
+  audienceNote:
+    "I live in Beijing. My audience doesn't. 80.6 percent of it is in Indonesia, and nearly a third sits in two cities: Surabaya 17.0 percent and Jakarta 14.7 percent. I'm 18, and my audience isn't: the biggest band is 25 to 34 at 38.4 percent, and 65.3 percent is 25 or older. 7.8 percent is 13 to 17, which matters most if your product is age-gated.",
 
   demographics: {
     gender: { women: 55.4, men: 44.6 },

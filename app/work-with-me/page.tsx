@@ -64,11 +64,27 @@ export default function WorkWithMePage() {
               {BRAND_KIT.hero.intro}
             </p>
 
+            <dl className="mt-12 grid w-full max-w-2xl grid-cols-3 gap-px overflow-hidden rounded-xl border border-line bg-line">
+              {BRAND_KIT.hero.proof.map((p) => (
+                <div key={p.label} className="bg-white px-3 py-5 text-center">
+                  <dt className="font-display text-2xl text-jacarta sm:text-3xl">
+                    {p.value}
+                  </dt>
+                  <dd className="mt-1.5 text-[11px] leading-snug text-black-coffee/60">
+                    {p.label}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.14em] text-black-coffee/35">
+              {BRAND_KIT.statsWindow} &middot; {BRAND_KIT.statsDate}
+            </p>
+
             <a
               href={WHATSAPP.href}
               target="_blank"
               rel="noreferrer noopener"
-              className="group mt-12 inline-flex items-center gap-3 rounded-full bg-jacarta px-7 py-4 text-cream text-sm font-semibold uppercase tracking-[0.2em] hover:bg-black-coffee transition-colors"
+              className="group mt-9 inline-flex items-center gap-3 rounded-full bg-jacarta px-7 py-4 text-cream text-sm font-semibold uppercase tracking-[0.2em] hover:bg-black-coffee transition-colors"
             >
               <WhatsAppIcon size={18} />
               Message on WhatsApp
@@ -76,10 +92,23 @@ export default function WorkWithMePage() {
                 →
               </span>
             </a>
+            <p className="mt-4 max-w-md text-[13px] leading-relaxed text-black-coffee/55">
+              I reply in English or Bahasa Indonesia. Tell me your product,
+              market and timing, and I&apos;ll come back with formats and my
+              next open filming window.
+            </p>
           </div>
 
           <div className="mt-16 sm:mt-20">
-            <SectionToggle />
+            <SectionToggle
+              items={[
+                { label: "Audience", href: "#audience" },
+                { label: "The numbers", href: "#numbers" },
+                { label: "Work", href: "#portfolio" },
+                { label: "What you can book", href: "#book" },
+                { label: "Speaking", href: "#speaker" },
+              ]}
+            />
           </div>
         </div>
       </section>
@@ -102,7 +131,10 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-white border-t border-line px-6 py-20 sm:py-28">
+      <section
+        id="numbers"
+        className="scroll-mt-12 bg-white border-t border-line px-6 py-20 sm:py-28"
+      >
         <div className="mx-auto max-w-5xl">
           <div className="flex items-baseline justify-between gap-4">
             <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
@@ -163,14 +195,20 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-[#fbfaf8] border-t border-line px-6 py-20 sm:py-28">
+      <section
+        id="audience"
+        className="scroll-mt-12 bg-[#fbfaf8] border-t border-line px-6 py-20 sm:py-28"
+      >
         <div className="mx-auto max-w-5xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
             audience
           </p>
           <h2 className="mt-4 font-times text-3xl sm:text-4xl text-black-coffee">
-            Who you&apos;ll be reaching<span className="text-jacarta">.</span>
+            Where the audience actually is<span className="text-jacarta">.</span>
           </h2>
+          <p className="mt-6 max-w-2xl text-base leading-[1.8] text-black-coffee/80">
+            {BRAND_KIT.audienceNote}
+          </p>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-2">
             <div className="self-start rounded-2xl bg-white border border-line p-8">
@@ -243,13 +281,16 @@ export default function WorkWithMePage() {
         </div>
       </section>
 
-      <section className="bg-white border-t border-line px-6 py-20 sm:py-28">
+      <section
+        id="portfolio"
+        className="scroll-mt-12 bg-white border-t border-line px-6 py-20 sm:py-28"
+      >
         <div className="mx-auto max-w-6xl">
           <VideoPortfolio videos={BRAND_KIT.videoPortfolio} />
         </div>
       </section>
 
-      <section className="bg-white px-6 py-20 sm:py-28">
+      <section id="book" className="scroll-mt-12 bg-white px-6 py-20 sm:py-28">
         <div className="mx-auto max-w-5xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.35em] text-jacarta">
             content i make

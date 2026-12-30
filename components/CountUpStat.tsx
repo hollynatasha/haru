@@ -53,19 +53,22 @@ export function CountUpStat({
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const parsed = useMemo(() => parseValue(value), [value]);
-  // Without IntersectionObserver there is nothing to animate on, so start at
-  // the final value rather than setting it from inside the effect.
-  const [display, setDisplay] = useState(() =>
-    typeof IntersectionObserver === "undefined"
-      ? format(parsed.target, parsed)
-      : format(0, parsed),
-  );
+  // Must not branch on IntersectionObserver here: the server never has it and
+  // the browser does, which is a hydration mismatch. Always start at zero.
+  const [display, setDisplay] = useState(() => format(0, parsed));
   const startedRef = useRef(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (typeof IntersectionObserver === "undefined") return;
+    if (typeof IntersectionObserver === "undefined") {
+      // No observer to wait on, so jump to the final value on the next frame
+      // rather than synchronously inside the effect.
+      const id = requestAnimationFrame(() =>
+        setDisplay(format(parsed.target, parsed)),
+      );
+      return () => cancelAnimationFrame(id);
+    }
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
